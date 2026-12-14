@@ -1,0 +1,1603 @@
+---
+import '../styles/global.css';
+import { PROJECTS, GDZ_CONTACT } from '../data/projects';
+---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GDZ Software Creation — Sistemas Web e Ingeniería a la Medida</title>
+  <meta name="description" content="Software operativo, auditoría de red y sistemas web a la medida con TypeScript, Rust, Astro y Supabase. Guerrero, Delgado y Zapata." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="GDZ Software Creation — Sistemas Web e Ingeniería a la Medida" />
+  <meta property="og:description" content="Software operativo, auditoría de red y sistemas web a la medida. Mon-red, GymApure, Cari Salty Food y Blog Andrea." />
+  <meta property="og:image" content="/og-gdz.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="/og-gdz.png" />
+  <meta name="theme-color" content="#0A0A0B" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/og-gdz.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <div class="nav-wrap">
+    <div class="container">
+      <nav class="navbar">
+        <a href="#inicio" class="nav-brand">
+          <svg width="21" height="21" viewBox="40 40 148 148" fill="none" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter">
+              <path d="M 180 48 L 48 48 L 48 184" />
+              <path d="M 180 72 L 72 72 L 72 184 L 180 184 L 180 116 L 116 116" />
+              <path d="M 180 96 L 96 96 L 96 160 L 156 160 L 156 140 L 120 140" />
+            </g>
+          </svg>
+          <span>GDZ</span>
+        </a>
+
+        <div id="nav-links" class="nav-links">
+          <a href="#sistemas">Sistemas</a>
+          <a href="#capacidades">Capacidades</a>
+          <a href="#metodo">Método</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+
+        <div class="nav-actions">
+          <button id="btn-theme" class="btn btn-sm" type="button" aria-label="Cambiar tema visual">
+            <span id="icon-theme" class="morph-slot"></span>
+            <span id="label-theme">Modo Claro</span>
+          </button>
+          <button id="btn-menu" class="btn btn-sm btn-icon menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+            <span id="icon-menu" class="morph-slot"></span><span class="sr-only">Menú</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+    <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+  </div>
+
+  <main id="inicio">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div>
+            <div class="hero-eyebrow mono">
+              <span class="line"></span>
+              <span>GUERRERO · DELGADO · ZAPATA</span>
+            </div>
+            <h1>Software operativo, auditoría de red y sistemas web a la medida.</h1>
+            <p class="lead">Diseñamos y programamos plataformas con TypeScript, Rust, Astro y Supabase para empresas que necesitan control diario, velocidad y código propio.</p>
+            <div class="hero-actions">
+              <a href="#contacto" class="btn primary">
+                <span>Cotizar un proyecto</span>
+                <span id="icon-hero-cta" class="morph-slot"></span>
+              </a>
+              <a href="#sistemas" class="btn">Explorar repositorios</a>
+            </div>
+            <div class="hero-meta">
+              <div><strong>4 sistemas en producción</strong>Mon-red · GymApure · Cari Salty · Blog Andrea</div>
+              <div><strong>Stack principal</strong>TypeScript · Rust · Astro · React · Supabase</div>
+            </div>
+          </div>
+
+          <div class="logo-stage">
+            <svg id="hero-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" role="img" aria-label="Logotipo animado GDZ Software Creation">
+              <defs>
+                <clipPath id="hero-matte">
+                  <rect x="220" y="38" width="410" height="132" />
+                </clipPath>
+              </defs>
+              <g id="h-iso" fill="none" stroke="var(--fg)" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter">
+                <path id="h-t1" d="M 180 48 L 48 48 L 48 184" />
+                <path id="h-t2" d="M 180 72 L 72 72 L 72 184 L 180 184 L 180 116 L 116 116" />
+                <path id="h-t3" d="M 180 96 L 96 96 L 96 160 L 156 160 L 156 140 L 120 140" />
+              </g>
+              <g fill="var(--fg)" clip-path="url(#hero-matte)">
+                <path id="h-g" d="M 332 76 C 324 66 312 61 296 61 C 272 61 256 78 256 104 C 256 130 272 147 297 147 C 316 147 328 137 331 120 L 296 120 L 296 102 L 351 102 L 351 112 C 351 144 330 165 297 165 C 260 165 236 140 236 104 C 236 68 261 43 296 43 C 319 43 337 52 348 67 Z" />
+                <path id="h-d" fill-rule="evenodd" d="M 380 45 L 424 45 C 461 45 485 68 485 104 C 485 140 461 163 424 163 L 380 163 Z M 400 63 L 400 145 L 423 145 C 449 145 465 130 465 104 C 465 78 449 63 423 63 Z" />
+                <path id="h-z" d="M 510 45 L 604 45 L 604 62 L 535 145 L 606 145 L 606 163 L 508 163 L 508 146 L 577 63 L 510 63 Z" />
+              </g>
+              <text id="h-sub" x="238" y="194" fill="var(--muted)" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" letter-spacing="6.8">SOFTWARE CREATION</text>
+            </svg>
+            <div class="stage-bar mono">
+              <span>GDZ · ARQUITECTURA DE SOFTWARE</span>
+              <span>SISTEMAS A MEDIDA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE PRODUCT SHOWCASE -->
+    <section id="sistemas">
+      <div class="container">
+        <div class="sec-header" data-reveal>
+          <div>
+            <span class="sec-label mono">Sistemas en producción</span>
+            <h2>Sistemas en producción y código abierto</h2>
+          </div>
+          <p>Inspecciona los repositorios reales, el stack utilizado y los despliegues activos desarrollados por GDZ.</p>
+        </div>
+
+        <div class="showcase-tabs" role="tablist" aria-label="Proyectos de GDZ">
+          <button class="tab-btn active" data-proj="monred" type="button" role="tab" aria-selected="true">Mon-red</button>
+          <button class="tab-btn" data-proj="gymapure" type="button" role="tab" aria-selected="false">GymApure</button>
+          <button class="tab-btn" data-proj="carisalty" type="button" role="tab" aria-selected="false">Cari Salty Food</button>
+          <button class="tab-btn" data-proj="blogandrea" type="button" role="tab" aria-selected="false">Blog Andrea</button>
+        </div>
+
+        <div class="app-window" data-reveal>
+          <div class="window-chrome mono">
+            <span id="win-index" class="win-index mono">01 / 04</span>
+            <a id="win-url" class="win-url-link" href="https://github.com/ShiniTv/Mon-red" target="_blank" rel="noopener noreferrer">github.com/ShiniTv/Mon-red</a>
+            <div style="display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <div class="vp-toggle" role="group" aria-label="Vista previa responsiva">
+                <button id="btn-vp-desktop" class="vp-btn active" type="button" aria-pressed="true">Escritorio</button>
+                <button id="btn-vp-mobile" class="vp-btn" type="button" aria-pressed="false">Móvil</button>
+              </div>
+              <button id="btn-open-proj-modal" class="btn btn-sm" type="button">
+                <span id="icon-proj-modal" class="morph-slot"></span>
+                <span>Ficha técnica</span>
+              </button>
+            </div>
+          </div>
+          <div class="window-body">
+            <div class="project-info">
+              <div>
+                <h3 id="proj-title">Mon-red</h3>
+                <p id="proj-desc">Sistema orientado al monitoreo y control operativo de red, pensado para detectar incidencias y visualizar el estado de nodos en un solo panel.</p>
+                <div id="proj-stack" class="proj-stack mono"></div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 14px;">
+                <div class="project-meta-list mono">
+                  <div class="project-meta-row"><span>Categoría</span><span id="proj-cat">Infraestructura y Redes</span></div>
+                  <div class="project-meta-row"><span>Enfoque</span><span id="proj-focus">Panel técnico / Monitoreo</span></div>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                  <button id="btn-quote-proj" class="btn btn-sm primary" type="button" style="flex: 1 1 160px;">Cotizar sistema similar</button>
+                  <a id="btn-live-proj" class="btn btn-sm live-link-btn" href="https://github.com/ShiniTv/Mon-red" target="_blank" rel="noopener noreferrer" style="flex: 1 1 130px;">Ver repositorio</a>
+                </div>
+              </div>
+            </div>
+            <div class="ui-stage-wrap">
+              <div id="ui-preview" class="ui-preview"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPACIDADES -->
+    <section id="capacidades">
+      <div class="container">
+        <div class="cap-asymmetric" data-reveal>
+          <div class="cap-lead-box">
+            <span class="sec-label mono">Capacidades técnicas</span>
+            <h3>Ingeniería de punta a punta</h3>
+            <p>Construimos desde el agente local o base de datos relacional hasta la interfaz web final, eligiendo el lenguaje adecuado para cada carga de trabajo.</p>
+            <div class="cap-stack-list mono">
+              <span class="stack-tag">TypeScript</span>
+              <span class="stack-tag">Rust</span>
+              <span class="stack-tag">Astro</span>
+              <span class="stack-tag">React</span>
+              <span class="stack-tag">Supabase / PLpgSQL</span>
+              <span class="stack-tag">WhatsApp WebJS</span>
+            </div>
+          </div>
+
+          <div class="spec-list">
+            <div class="spec-row" style="grid-template-columns: 56px 1fr; padding: 18px 0;">
+              <span class="spec-num mono">01</span>
+              <div>
+                <h3 class="spec-title" style="margin-bottom: 4px;">Plataformas operativas y PWAs</h3>
+                <p class="spec-desc">Control de membresías, roles, MFA, cobros y colas en segundo plano con TypeScript y PostgreSQL.</p>
+              </div>
+            </div>
+            <div class="spec-row" style="grid-template-columns: 56px 1fr; padding: 18px 0;">
+              <span class="spec-num mono">02</span>
+              <div>
+                <h3 class="spec-title" style="margin-bottom: 4px;">Auditoría de red y agentes locales</h3>
+                <p class="spec-desc">Agentes en Rust, instaladores Windows y portales de tickets conectados a alertas automáticas por WhatsApp.</p>
+              </div>
+            </div>
+            <div class="spec-row" style="grid-template-columns: 56px 1fr; padding: 18px 0;">
+              <span class="spec-num mono">03</span>
+              <div>
+                <h3 class="spec-title" style="margin-bottom: 4px;">Comercio gastronómico y editorial</h3>
+                <p class="spec-desc">Menús con QR por mesa, tickets térmicos (58/80 mm) y blogs de fotografía de carga instantánea con Astro.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÉTODO -->
+    <section id="metodo">
+      <div class="container">
+        <div class="sec-header" data-reveal>
+          <div>
+            <span class="sec-label mono">Método de trabajo</span>
+            <h2>Proceso de entrega semanal</h2>
+          </div>
+          <p>Tres etapas claras con entregas visibles cada semana para que nunca pierdas control sobre el avance.</p>
+        </div>
+
+        <div class="spec-list">
+          <div class="spec-row" data-reveal>
+            <span class="spec-num mono">FASE 01</span>
+            <h3 class="spec-title">Arquitectura y alcance</h3>
+            <p class="spec-desc">Definimos requerimientos, modelo de datos y entregables exactos antes de escribir la primera línea de código.</p>
+          </div>
+          <div class="spec-row" data-reveal>
+            <span class="spec-num mono">FASE 02</span>
+            <h3 class="spec-title">Desarrollo por módulos</h3>
+            <p class="spec-desc">Construcción iterativa con acceso a ambiente de pruebas para validar cada pantalla y flujo con tu equipo.</p>
+          </div>
+          <div class="spec-row" data-reveal>
+            <span class="spec-num mono">FASE 03</span>
+            <h3 class="spec-title">Despliegue y soporte</h3>
+            <p class="spec-desc">Puesta en marcha en servidor, respaldos automatizados, capacitación práctica y soporte post-lanzamiento.</p>
+          </div>
+        </div>
+
+        <div class="team-roster" data-reveal>
+          <span class="sec-label mono" style="margin-bottom: 16px;">Socios · Guerrero, Delgado y Zapata</span>
+          <div class="team-row">
+            <span class="team-name">Zapata</span>
+            <span class="team-role mono">CEO · ADMINISTRACIÓN Y FINANZAS</span>
+            <p class="team-desc">Dirección ejecutiva, gestión financiera y administración operativa de cada proyecto para asegurar cumplimiento y viabilidad.</p>
+          </div>
+          <div class="team-row">
+            <span class="team-name">Guerrero</span>
+            <span class="team-role mono">ESTRATEGIA COMERCIAL Y MARKETING</span>
+            <p class="team-desc">Publicidad, expansión a nuevos mercados, prospección y cierre de alianzas comerciales con clientes potenciales.</p>
+          </div>
+          <div class="team-row">
+            <span class="team-name">Delgado</span>
+            <span class="team-role mono">ARQUITECTURA Y DESARROLLO</span>
+            <p class="team-desc">Análisis técnico, diseño de sistema y programación a la medida para transformar la idea del cliente en software funcional.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" style="border-bottom: none;">
+      <div class="container">
+        <div class="sec-header" data-reveal>
+          <div>
+            <span class="sec-label mono">Contacto directo</span>
+            <h2>Prepara tu solicitud de proyecto</h2>
+          </div>
+          <p>Completa los campos para armar un resumen estructurado y enviarlo directo al equipo de GDZ por WhatsApp o correo.</p>
+        </div>
+
+        <div class="contact-layout">
+          <div>
+            <div class="field">
+              <label for="c-name">Nombre o empresa</label>
+              <input id="c-name" class="input" type="text" placeholder="Ej. Andrés / GymApure" />
+            </div>
+
+            <!-- CUSTOM DROPDOWN 1 -->
+            <div class="field">
+              <span id="lbl-c-type" class="field-label">Tipo de sistema</span>
+              <div id="c-type" class="gdz-dropdown" data-value="Sistema de gestión a medida">
+                <button id="dd-type-btn" class="gdz-dd-trigger" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbl-c-type dd-type-val">
+                  <span id="dd-type-val">Sistema de gestión a medida</span>
+                  <span id="icon-dd-type" class="morph-slot"></span>
+                </button>
+                <div class="gdz-dd-menu" role="listbox" aria-labelledby="lbl-c-type">
+                  <button class="gdz-dd-option" type="button" role="option" data-val="Sistema de gestión a medida" aria-selected="true">
+                    <span>Sistema de gestión a medida</span>
+                    <span class="gdz-dd-check mono">✓</span>
+                  </button>
+                  <button class="gdz-dd-option" type="button" role="option" data-val="Sitio web o catálogo comercial" aria-selected="false">
+                    <span>Sitio web o catálogo comercial</span>
+                    <span class="gdz-dd-check mono">✓</span>
+                  </button>
+                  <button class="gdz-dd-option" type="button" role="option" data-val="Monitoreo de red / API / Automatización" aria-selected="false">
+                    <span>Monitoreo de red / API / Automatización</span>
+                    <span class="gdz-dd-check mono">✓</span>
+                  </button>
+                  <button class="gdz-dd-option" type="button" role="option" data-val="Plataforma editorial / Portafolio" aria-selected="false">
+                    <span>Plataforma editorial / Portafolio</span>
+                    <span class="gdz-dd-check mono">✓</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- CUSTOM DROPDOWN 2 -->
+            <div class="field">
+              <span id="lbl-c-time" class="field-label">Plazo estimado</span>
+              <div id="dd-time" class="gdz-dropdown" data-value="Planificado (1–2 meses)">
+                <button id="dd-time-btn" class="gdz-dd-trigger" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbl-c-time dd-time-val">
+                  <span id="dd-time-val">Planificado (1–2 meses)</span>
+                  <span id="icon-dd-time" class="morph-slot"></span>
+                </button>
+                <div class="gdz-dd-menu" role="listbox" aria-labelledby="lbl-c-time">
+                  <button class="gdz-dd-option" type="button" role="option" data-val="Inmediato (2–4 semanas)" aria-selected="false">
+                    <span>Inmediato (2–4 semanas)</span>
+                    <span class="gdz-dd-check mono">✓</span>
+                  </button>
+                  <button class="gdz-dd-option" type="button" role="option" data-val="Planificado (1–2 meses)" aria-selected="true">
+                    <span>Planificado (1–2 meses)</span>
+                    <span class="gdz-dd-check mono">✓</span>
+                  </button>
+                  <button class="gdz-dd-option" type="button" role="option" data-val="Exploración / Consultoría inicial" aria-selected="false">
+                    <span>Exploración / Consultoría inicial</span>
+                    <span class="gdz-dd-check mono">✓</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <span id="lbl-c-stage" class="field-label">Etapa del proyecto</span>
+              <div id="dd-stage" class="gdz-dropdown" data-value="Operación activa / Sistematización">
+                <button id="dd-stage-btn" class="gdz-dd-trigger" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbl-c-stage dd-stage-val">
+                  <span id="dd-stage-val">Operación activa / Sistematización</span>
+                  <span id="icon-dd-stage" class="morph-slot"></span>
+                </button>
+                <div class="gdz-dd-menu" role="listbox" aria-labelledby="lbl-c-stage">
+                  <button class="gdz-dd-option" type="button" role="option" data-val="MVP / Proyecto nuevo desde cero" aria-selected="false">
+                    <span>MVP / Proyecto nuevo desde cero</span>
+                    <span class="gdz-dd-check mono">✓</span>
+                  </button>
+                  <button class="gdz-dd-option" type="button" role="option" data-val="Operación activa / Sistematización" aria-selected="true">
+                    <span>Operación activa / Sistematización</span>
+                    <span class="gdz-dd-check mono">✓</span>
+                  </button>
+                  <button class="gdz-dd-option" type="button" role="option" data-val="Migración o mejora de sistema actual" aria-selected="false">
+                    <span>Migración o mejora de sistema actual</span>
+                    <span class="gdz-dd-check mono">✓</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="c-notes">Qué problema quieres resolver</label>
+              <textarea id="c-notes" class="textarea" placeholder="Describe brevemente los módulos o procesos que necesitas..."></textarea>
+            </div>
+          </div>
+
+          <div class="brief-panel">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px;">
+              <span class="sec-label mono" style="margin-bottom: 0;">Resumen de solicitud</span>
+              <span class="mono" style="font-size: 11px; color: var(--muted);">Evaluación sin costo</span>
+            </div>
+            <div class="brief-summary">
+              <div class="brief-summary-row"><span>Solicitante</span><span id="sum-name">Por definir</span></div>
+              <div class="brief-summary-row"><span>Tipo</span><span id="sum-type">Sistema de gestión a medida</span></div>
+              <div class="brief-summary-row"><span>Etapa</span><span id="sum-stage">Operación activa / Sistematización</span></div>
+              <div class="brief-summary-row"><span>Plazo</span><span id="sum-time">Planificado (1–2 meses)</span></div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a id="btn-wa-brief" class="btn primary" href="https://wa.me/584243312500" target="_blank" rel="noopener noreferrer" style="flex: 1 1 180px;">
+                <span>Enviar por WhatsApp</span>
+                <span id="icon-wa-arrow" class="morph-slot hover-arrow"></span>
+              </a>
+              <a id="btn-mail-brief" class="btn" href="mailto:gdzsoftwarecreation@gmail.com" style="flex: 1 1 150px;">
+                <span>Enviar por correo</span>
+                <span id="icon-mail-arrow" class="morph-slot hover-arrow"></span>
+              </a>
+              <button id="btn-copy-brief" class="btn" type="button" style="flex: 1 1 140px;">
+                <span id="icon-copy" class="morph-slot"></span>
+                <span id="label-copy">Copiar texto</span>
+              </button>
+            </div>
+            <div class="sla-note mono">
+              <span>+58 424-3312500 · gdzsoftwarecreation@gmail.com · Respuesta &lt; 24 h</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <span class="foot-col-title mono">GDZ Software Creation</span>
+          <p style="color: var(--muted); max-width: 36ch; line-height: 1.6;">Ingeniería de software a la medida por Guerrero, Delgado y Zapata. Sistemas web, monitoreo de redes y plataformas operativas.</p>
+        </div>
+        <div>
+          <span class="foot-col-title mono">Navegación y código</span>
+          <div class="foot-col-links">
+            <a class="link-btn" href="#sistemas">Sistemas en producción</a>
+            <a class="link-btn" href="#capacidades">Capacidades técnicas</a>
+            <a class="link-btn" href="#contacto">Cotizar proyecto</a>
+            <a class="link-btn mono" href="https://github.com/ShiniTv" target="_blank" rel="noopener noreferrer">github.com/ShiniTv</a>
+            <a class="link-btn mono" href="https://wa.me/584243312500" target="_blank" rel="noopener noreferrer">+58 424-3312500</a>
+            <a class="link-btn mono" href="mailto:gdzsoftwarecreation@gmail.com">gdzsoftwarecreation@gmail.com</a>
+          </div>
+        </div>
+        <div>
+          <span class="foot-col-title mono">Legal y privacidad</span>
+          <div class="foot-col-links">
+            <button id="btn-pol-security" class="link-btn" type="button">Política de Seguridad</button>
+            <button id="btn-pol-privacy" class="link-btn" type="button">Privacidad</button>
+            <button id="btn-pol-cookies" class="link-btn" type="button">Política de Cookies</button>
+            <button id="btn-pol-terms" class="link-btn" type="button">Términos de Uso</button>
+            <button id="btn-open-cookie-prefs" class="link-btn" type="button">Preferencias locales</button>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 GDZ Software Creation · Guerrero, Delgado y Zapata</span>
+        <button id="btn-top" class="btn btn-sm" type="button" aria-label="Volver al inicio">
+          <span id="icon-top" class="morph-slot"></span>
+          <span>Arriba</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- REUSABLE MODAL (Legal, Security, Project Detail, Cookie Preferences) -->
+  <div id="gdz-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div class="modal-head-title">
+          <span id="icon-modal-lead" class="morph-slot"></span>
+          <h3 id="modal-title">Título</h3>
+        </div>
+        <button id="btn-modal-close" class="btn btn-sm btn-icon" type="button" aria-label="Cerrar ventana">
+          <span id="icon-modal-close" class="morph-slot"></span>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-foot" class="modal-foot"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Resumen copiado al portapapeles</div>
+  <script is:inline define:vars={{ PROJECTS, GDZ_CONTACT }}>
+    window.__GDZ_PROJECTS__ = PROJECTS;
+    window.__GDZ_CONTACT__ = GDZ_CONTACT;
+  </script>
+  <script is:inline>
+    (function () {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* =====================================================================
+         1. LIGHTWEIGHT SVG ICON ENGINE (60fps GPU transforms, 0 DOM thrashing)
+         ===================================================================== */
+      const ICON_PATHS = {
+        menu: 'M4 6 L20 6 M4 12 L20 12 M4 18 L20 18',
+        x: 'M18 6 L6 18 M6 6 L18 18',
+        sun: 'M12 3 L12 5 M12 19 L12 21 M4.22 4.22 L5.64 5.64 M18.36 18.36 L19.78 19.78 M3 12 L5 12 M19 12 L21 12 M12 8 A4 4 0 1 0 12 16 A4 4 0 1 0 12 8',
+        moon: 'M21 12.79 A9 9 0 1 1 11.21 3 A7 7 0 0 0 21 12.79 Z',
+        chevronDown: 'M6 9 L12 15 L18 9',
+        chevronUp: 'M6 15 L12 9 L18 15',
+        copy: 'M9 9 L20 9 L20 20 L9 20 Z M5 15 L4 15 L4 4 L15 4 L15 5',
+        check: 'M5 13 L9 17 L19 7',
+        arrowRight: 'M5 12 L19 12 M13 6 L19 12 L13 18',
+        arrowUpRight: 'M7 17 L17 7 M9 7 L17 7 L17 15',
+        layers: 'M12 2 L2 7 L12 12 L22 7 Z M2 12 L12 17 L22 12 M2 17 L12 22 L22 17',
+        eye: 'M2 12 C5 7 9 5 12 5 C15 5 19 7 22 12 C19 17 15 19 12 19 C9 19 5 17 2 12 Z M12 9 A3 3 0 1 0 12 15 A3 3 0 1 0 12 9',
+        shield: 'M12 22 C12 22 20 18 20 12 L20 5 L12 2 L4 5 L4 12 C4 18 12 22 12 22 Z',
+        shieldCheck: 'M12 22 C12 22 20 18 20 12 L20 5 L12 2 L4 5 L4 12 C4 18 12 22 12 22 Z M9 12 L11 14 L15 10',
+        sliders: 'M4 21 L4 14 M4 10 L4 3 M12 21 L12 12 M12 8 L12 3 M20 21 L20 16 M20 12 L20 3 M1 14 L7 14 M9 8 L15 8 M17 16 L23 16',
+        fileText: 'M14 2 L6 2 L6 22 L18 22 L18 8 Z M14 2 L14 8 L18 8 M8 13 L16 13 M8 17 L16 17'
+      };
+
+      function createMorphIcon(containerId, initialName, opts) {
+        const container = document.getElementById(containerId);
+        if (!container) return null;
+        const size = (opts && opts.size) || 15;
+        const strokeWidth = (opts && opts.strokeWidth) || 1.85;
+        const svgNS = 'http://www.w3.org/2000/svg';
+
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('width', String(size));
+        svg.setAttribute('height', String(size));
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', String(strokeWidth));
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.classList.add('morph-svg');
+
+        if (initialName === 'menu') {
+          [6, 12, 18].forEach(function (y, i) {
+            const line = document.createElementNS(svgNS, 'line');
+            line.setAttribute('x1', '4');
+            line.setAttribute('x2', '20');
+            line.setAttribute('y1', String(y));
+            line.setAttribute('y2', String(y));
+            line.setAttribute('class', 'm-line m-line-' + (i + 1));
+            svg.appendChild(line);
+          });
+          container.innerHTML = '';
+          container.appendChild(svg);
+          let cur = 'menu';
+          return {
+            morphTo: function (nextName) {
+              if (cur === nextName) return;
+              cur = nextName;
+              svg.classList.toggle('is-open', nextName === 'x');
+            }
+          };
+        }
+
+        const pathEl = document.createElementNS(svgNS, 'path');
+        pathEl.setAttribute('d', ICON_PATHS[initialName] || '');
+        pathEl.setAttribute('class', 'm-layer');
+        svg.appendChild(pathEl);
+        container.innerHTML = '';
+        container.appendChild(svg);
+
+        let curName = initialName;
+        let swapTimer = null;
+        return {
+          morphTo: function (nextName) {
+            if (!ICON_PATHS[nextName] || curName === nextName) return;
+            if ((curName === 'chevronDown' && nextName === 'chevronUp') || (curName === 'chevronUp' && nextName === 'chevronDown')) {
+              curName = nextName;
+              svg.classList.toggle('is-rotated', nextName === 'chevronUp');
+              return;
+            }
+            curName = nextName;
+            if (reducedMotion) {
+              pathEl.setAttribute('d', ICON_PATHS[nextName]);
+              return;
+            }
+            if (swapTimer) clearTimeout(swapTimer);
+            pathEl.style.opacity = '0';
+            pathEl.style.transform = 'scale(0.84)';
+            swapTimer = setTimeout(function () {
+              pathEl.setAttribute('d', ICON_PATHS[nextName]);
+              pathEl.style.opacity = '1';
+              pathEl.style.transform = 'scale(1)';
+              swapTimer = null;
+            }, 90);
+          }
+        };
+      }
+
+      const icTheme = createMorphIcon('icon-theme', 'sun', { size: 15 });
+      const icMenu = createMorphIcon('icon-menu', 'menu', { size: 16 });
+      const icHeroCta = createMorphIcon('icon-hero-cta', 'arrowRight', { size: 15 });
+      const icProjModal = createMorphIcon('icon-proj-modal', 'layers', { size: 14 });
+      const icDdType = createMorphIcon('icon-dd-type', 'chevronDown', { size: 15 });
+      const icDdTime = createMorphIcon('icon-dd-time', 'chevronDown', { size: 15 });
+      const icDdStage = createMorphIcon('icon-dd-stage', 'chevronDown', { size: 15 });
+      const icCopy = createMorphIcon('icon-copy', 'copy', { size: 15 });
+      const icWaArrow = createMorphIcon('icon-wa-arrow', 'arrowUpRight', { size: 15 });
+      const icMailArrow = createMorphIcon('icon-mail-arrow', 'arrowUpRight', { size: 15 });
+      const icModalLead = createMorphIcon('icon-modal-lead', 'shield', { size: 17 });
+      const icModalClose = createMorphIcon('icon-modal-close', 'x', { size: 16 });
+      const icTop = createMorphIcon('icon-top', 'chevronUp', { size: 14 });
+
+      const heroCtaEl = document.querySelector('.hero-actions .btn.primary');
+      if (heroCtaEl && icHeroCta) {
+        heroCtaEl.addEventListener('mouseenter', () => icHeroCta.morphTo('arrowUpRight'));
+        heroCtaEl.addEventListener('mouseleave', () => icHeroCta.morphTo('arrowRight'));
+      }
+      const btnOpenProjModal = document.getElementById('btn-open-proj-modal');
+      if (btnOpenProjModal && icProjModal) {
+        btnOpenProjModal.addEventListener('mouseenter', () => icProjModal.morphTo('eye'));
+        btnOpenProjModal.addEventListener('mouseleave', () => icProjModal.morphTo('layers'));
+      }
+
+      /* =====================================================================
+         2. GDZ SVG ANIMATION CONTROLLER (Used by Preloader & Hero)
+         ===================================================================== */
+      function easeOutQuart(t) {
+        const c = Math.max(0, Math.min(1, t));
+        return 1 - Math.pow(1 - c, 4.2);
+      }
+      function prog(ms, s, e) {
+        return Math.max(0, Math.min(1, (ms - s) / (e - s)));
+      }
+
+      function createBrandAnimator(prefix) {
+        const t1 = document.getElementById(prefix + '-t1');
+        const t2 = document.getElementById(prefix + '-t2');
+        const t3 = document.getElementById(prefix + '-t3');
+        const iso = document.getElementById(prefix + '-iso');
+        const g = document.getElementById(prefix + '-g');
+        const d = document.getElementById(prefix + '-d');
+        const z = document.getElementById(prefix + '-z');
+        const sub = document.getElementById(prefix + '-sub');
+
+        const l1 = t1.getTotalLength();
+        const l2 = t2.getTotalLength();
+        const l3 = t3.getTotalLength();
+        [[t1, l1], [t2, l2], [t3, l3]].forEach(([el, len]) => {
+          el.style.strokeDasharray = String(len);
+          el.style.strokeDashoffset = String(len);
+        });
+
+        let raf = null;
+        let startTs = null;
+
+        function render(ms) {
+          t1.style.strokeDashoffset = String(l1 * (1 - easeOutQuart(prog(ms, 0, 420))));
+          t2.style.strokeDashoffset = String(l2 * (1 - easeOutQuart(prog(ms, 70, 490))));
+          t3.style.strokeDashoffset = String(l3 * (1 - easeOutQuart(prog(ms, 140, 560))));
+
+          const pIso = easeOutQuart(prog(ms, 420, 1100));
+          iso.setAttribute('transform', 'translate(' + (24 * (1 - pIso)).toFixed(2) + ', 0)');
+
+          const pG = easeOutQuart(prog(ms, 660, 1120));
+          const pD = easeOutQuart(prog(ms, 730, 1190));
+          const pZ = easeOutQuart(prog(ms, 800, 1260));
+          g.setAttribute('transform', 'translate(0, ' + (55 * (1 - pG)).toFixed(2) + ')');
+          d.setAttribute('transform', 'translate(0, ' + (55 * (1 - pD)).toFixed(2) + ')');
+          z.setAttribute('transform', 'translate(0, ' + (55 * (1 - pZ)).toFixed(2) + ')');
+          g.style.opacity = pG > 0.01 ? '1' : '0';
+          d.style.opacity = pD > 0.01 ? '1' : '0';
+          z.style.opacity = pZ > 0.01 ? '1' : '0';
+
+          const pSub = easeOutQuart(prog(ms, 1150, 1750));
+          sub.style.opacity = pSub.toFixed(3);
+          sub.setAttribute('transform', 'translate(0, ' + (8 * (1 - pSub)).toFixed(2) + ')');
+        }
+
+        return {
+          play: function (onFrame, onDone, speedMult) {
+            const mult = speedMult || 1;
+            const totalMs = 1850 / mult;
+            if (reducedMotion) {
+              render(2000);
+              if (onFrame) onFrame(1);
+              if (onDone) onDone();
+              return;
+            }
+            if (raf !== null) cancelAnimationFrame(raf);
+            startTs = null;
+            render(0);
+            function step(ts) {
+              if (startTs === null) startTs = ts;
+              const elapsed = ts - startTs;
+              render(elapsed * mult);
+              if (onFrame) onFrame(Math.min(1, elapsed / totalMs));
+              if (elapsed < totalMs) {
+                raf = requestAnimationFrame(step);
+              } else {
+                raf = null;
+                if (onDone) onDone();
+              }
+            }
+            raf = requestAnimationFrame(step);
+          },
+          seek: function (ms) {
+            if (raf !== null) cancelAnimationFrame(raf);
+            raf = null;
+            render(ms);
+          },
+          stop: function () {
+            if (raf !== null) cancelAnimationFrame(raf);
+            raf = null;
+            render(2000);
+          }
+        };
+      }
+
+      const heroAnim = createBrandAnimator('h');
+      heroAnim.play(null, null, 1.25);
+
+      /* =====================================================================
+         3. THEME & MOBILE NAV
+         ===================================================================== */
+      const btnTheme = document.getElementById('btn-theme');
+      const labelTheme = document.getElementById('label-theme');
+      const btnMenu = document.getElementById('btn-menu');
+      const navLinks = document.getElementById('nav-links');
+
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      function applyTheme(light) {
+        document.documentElement.classList.toggle('light', light);
+        labelTheme.textContent = light ? 'Modo Oscuro' : 'Modo Claro';
+        if (icTheme) icTheme.morphTo(light ? 'moon' : 'sun');
+        if (themeMeta) themeMeta.setAttribute('content', light ? '#FAFAFA' : '#0A0A0B');
+      }
+
+      try {
+        const savedTheme = localStorage.getItem('gdz_theme');
+        if (savedTheme === 'light') {
+          applyTheme(true);
+        } else if (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          applyTheme(true);
+        }
+      } catch (e) {}
+
+      btnTheme.addEventListener('click', function () {
+        const isLight = !document.documentElement.classList.contains('light');
+        const update = function () {
+          applyTheme(isLight);
+          try { localStorage.setItem('gdz_theme', isLight ? 'light' : 'dark'); } catch (e) {}
+        };
+
+        if (!document.startViewTransition || reducedMotion) {
+          update();
+          return;
+        }
+
+        const rect = btnTheme.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        const endRadius = Math.hypot(
+          Math.max(x, window.innerWidth - x),
+          Math.max(y, window.innerHeight - y)
+        );
+
+        const transition = document.startViewTransition(update);
+        transition.ready.then(function () {
+          document.documentElement.animate(
+            {
+              clipPath: [
+                'circle(0px at ' + x + 'px ' + y + 'px)',
+                'circle(' + endRadius + 'px at ' + x + 'px ' + y + 'px)'
+              ]
+            },
+            {
+              duration: 520,
+              easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+              pseudoElement: '::view-transition-new(root)'
+            }
+          );
+        }).catch(function () {});
+      });
+
+      btnMenu.addEventListener('click', function () {
+        const open = navLinks.classList.toggle('open');
+        btnMenu.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (icMenu) icMenu.morphTo(open ? 'x' : 'menu');
+      });
+      function closeMobileNav() {
+        if (!navLinks.classList.contains('open')) return;
+        navLinks.classList.remove('open');
+        btnMenu.setAttribute('aria-expanded', 'false');
+        if (icMenu) icMenu.morphTo('menu');
+      }
+      navLinks.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', closeMobileNav);
+      });
+      document.addEventListener('click', function (e) {
+        if (!navLinks.contains(e.target) && !btnMenu.contains(e.target)) closeMobileNav();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeMobileNav();
+      });
+
+      /* =====================================================================
+         4. INTERACTIVE PRODUCT SHOWCASE + PROJECT MODAL
+         ===================================================================== */
+      const PROJECTS = window.__GDZ_PROJECTS__;
+
+      let currentProjKey = 'monred';
+      let switchTimer = null;
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const winUrl = document.getElementById('win-url');
+      const winIndex = document.getElementById('win-index');
+      const PROJ_ORDER = ['monred', 'gymapure', 'carisalty', 'blogandrea'];
+      const projTitle = document.getElementById('proj-title');
+      const projDesc = document.getElementById('proj-desc');
+      const projCat = document.getElementById('proj-cat');
+      const projFocus = document.getElementById('proj-focus');
+      const projStack = document.getElementById('proj-stack');
+      const btnQuoteProj = document.getElementById('btn-quote-proj');
+      const btnLiveProj = document.getElementById('btn-live-proj');
+      const uiPreview = document.getElementById('ui-preview');
+
+      function renderProject(key) {
+        const data = PROJECTS[key];
+        if (!data) return;
+        currentProjKey = key;
+        if (switchTimer) {
+          clearTimeout(switchTimer);
+          switchTimer = null;
+        }
+
+        uiPreview.classList.add('switching');
+        switchTimer = setTimeout(function () {
+          switchTimer = null;
+          winUrl.textContent = data.url;
+          winUrl.href = 'https://' + data.url;
+          if (btnLiveProj) { btnLiveProj.href = data.liveUrl || ('https://' + data.url); btnLiveProj.textContent = data.liveLabel || 'Ver repositorio'; }
+          if (winIndex) winIndex.textContent = '0' + (PROJ_ORDER.indexOf(key) + 1) + ' / 0' + PROJ_ORDER.length;
+          projTitle.textContent = data.title;
+          projDesc.textContent = data.desc;
+          projCat.textContent = data.cat;
+          projFocus.textContent = data.focus;
+          if (projStack) {
+            projStack.innerHTML = '';
+            (data.stack || []).forEach(function (tag) {
+              const s = document.createElement('span');
+              s.className = 'stack-tag';
+              s.textContent = tag;
+              projStack.appendChild(s);
+            });
+          }
+
+          uiPreview.innerHTML = '';
+          const notch = document.createElement('div');
+          notch.className = 'ui-mobile-notch mono';
+          notch.innerHTML = '<span>9:41</span><span>375px · MÓVIL</span>';
+          uiPreview.appendChild(notch);
+
+          const head = document.createElement('div');
+          head.className = 'ui-header mono';
+          head.textContent = data.uiHeader;
+          uiPreview.appendChild(head);
+
+          if (key === 'monred') {
+            const tele = document.createElement('div');
+            tele.className = 'ui-telemetry';
+            const th = document.createElement('div');
+            th.className = 'ui-telemetry-head mono';
+            th.innerHTML = '<span>TELEMETRÍA ICMP</span><span>AGENTE RUST · ACTIVO</span>';
+            const svgNS = 'http://www.w3.org/2000/svg';
+            const spark = document.createElementNS(svgNS, 'svg');
+            spark.setAttribute('viewBox', '0 0 280 28');
+            spark.setAttribute('class', 'ui-spark');
+            spark.setAttribute('fill', 'none');
+            const pBase = document.createElementNS(svgNS, 'path');
+            pBase.setAttribute('d', 'M 0 18 L 36 18 L 48 8 L 58 24 L 68 14 L 112 14 L 124 6 L 136 22 L 146 16 L 194 16 L 204 9 L 214 21 L 224 15 L 280 15');
+            pBase.setAttribute('stroke', 'var(--border-strong)');
+            pBase.setAttribute('stroke-width', '1.5');
+            pBase.setAttribute('class', 'spark-line');
+            const pPulse = document.createElementNS(svgNS, 'path');
+            pPulse.setAttribute('d', 'M 0 18 L 36 18 L 48 8 L 58 24 L 68 14 L 112 14 L 124 6 L 136 22 L 146 16 L 194 16 L 204 9 L 214 21 L 224 15 L 280 15');
+            pPulse.setAttribute('stroke', 'var(--fg)');
+            pPulse.setAttribute('stroke-width', '1.8');
+            pPulse.setAttribute('stroke-linecap', 'round');
+            pPulse.setAttribute('class', 'spark-pulse');
+            spark.appendChild(pBase);
+            spark.appendChild(pPulse);
+            tele.appendChild(th);
+            tele.appendChild(spark);
+            uiPreview.appendChild(tele);
+          }
+
+          const barWidths = ['84%', '68%', '92%'];
+          if (data.screenshots) {
+            const frame = document.createElement('div');
+            frame.className = 'ui-shot-frame';
+
+            const trigger = document.createElement('button');
+            trigger.type = 'button';
+            trigger.className = 'ui-shot-trigger';
+            trigger.setAttribute('aria-label', 'Ampliar captura de ' + data.title);
+
+            const imgD = document.createElement('img');
+            imgD.className = 'ui-shot-img is-desktop';
+            imgD.src = data.screenshots.desktop;
+            imgD.alt = data.screenshots.alt + ' (escritorio)';
+            imgD.loading = 'lazy';
+
+            const imgM = document.createElement('img');
+            imgM.className = 'ui-shot-img is-mobile';
+            imgM.src = data.screenshots.mobile;
+            imgM.alt = data.screenshots.alt + ' (móvil)';
+            imgM.loading = 'lazy';
+
+            const cap = document.createElement('div');
+            cap.className = 'ui-shot-cap mono';
+            cap.innerHTML = '<span>PRODUCCIÓN REAL</span><span>Ampliar vista ↗</span>';
+
+            trigger.appendChild(imgD);
+            trigger.appendChild(imgM);
+            trigger.appendChild(cap);
+            trigger.addEventListener('click', function () {
+              const isMob = uiPreview.classList.contains('mobile-mode') || window.innerWidth <= 680;
+              const src = isMob ? data.screenshots.mobile : data.screenshots.desktop;
+              const modeLabel = isMob ? 'Vista móvil (390×844)' : 'Vista escritorio (1440×900)';
+              openModal({
+                title: data.title + ' — ' + modeLabel,
+                icon: 'eye',
+                lightbox: true,
+                body: function (body) {
+                  const fullImg = document.createElement('img');
+                  fullImg.className = 'lightbox-img';
+                  fullImg.src = src;
+                  fullImg.alt = data.screenshots.alt;
+                  body.appendChild(fullImg);
+                },
+                footer: function (foot) {
+                  const closeBtn = document.createElement('button');
+                  closeBtn.type = 'button';
+                  closeBtn.className = 'btn btn-sm';
+                  closeBtn.textContent = 'Cerrar';
+                  closeBtn.addEventListener('click', closeModal);
+
+                  const extLink = document.createElement('a');
+                  extLink.className = 'btn btn-sm primary';
+                  extLink.href = data.liveUrl || ('https://' + data.url);
+                  extLink.target = '_blank';
+                  extLink.rel = 'noopener noreferrer';
+                  extLink.textContent = data.liveLabel || 'Abrir sitio';
+
+                  foot.appendChild(closeBtn);
+                  foot.appendChild(extLink);
+                }
+              });
+            });
+
+            frame.appendChild(trigger);
+            uiPreview.appendChild(frame);
+          } else {
+          data.rows.forEach(function (r, idx) {
+            const row = document.createElement('div');
+            row.className = 'ui-row';
+            row.style.transitionDelay = (idx * 55) + 'ms';
+
+            const left = document.createElement('div');
+            const title = document.createElement('div');
+            title.style.fontWeight = '600';
+            title.textContent = r.title;
+            const sub = document.createElement('div');
+            sub.className = 'ui-row-sub';
+            sub.textContent = r.sub;
+            left.appendChild(title);
+            left.appendChild(sub);
+
+            const right = document.createElement('div');
+            right.style.display = 'inline-flex';
+            right.style.alignItems = 'center';
+            right.style.gap = '10px';
+
+
+
+            const tag = document.createElement('span');
+            tag.className = 'ui-meta-tag mono';
+            tag.textContent = r.status;
+            right.appendChild(tag);
+
+            row.appendChild(left);
+            row.appendChild(right);
+            uiPreview.appendChild(row);
+            requestAnimationFrame(function () {
+              requestAnimationFrame(function () {
+                row.classList.add('in');
+              });
+            });
+          });
+          }
+
+          uiPreview.classList.remove('switching');
+        }, reducedMotion ? 0 : 120);
+      }
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.getAttribute('data-proj');
+          tabBtns.forEach(function (b) {
+            const on = b === btn;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          renderProject(key);
+        });
+      });
+
+      const btnVpDesktop = document.getElementById('btn-vp-desktop');
+      const btnVpMobile = document.getElementById('btn-vp-mobile');
+      if (btnVpDesktop && btnVpMobile) {
+        btnVpDesktop.addEventListener('click', function () {
+          uiPreview.classList.remove('mobile-mode');
+          btnVpDesktop.classList.add('active');
+          btnVpDesktop.setAttribute('aria-pressed', 'true');
+          btnVpMobile.classList.remove('active');
+          btnVpMobile.setAttribute('aria-pressed', 'false');
+        });
+        btnVpMobile.addEventListener('click', function () {
+          uiPreview.classList.add('mobile-mode');
+          btnVpMobile.classList.add('active');
+          btnVpMobile.setAttribute('aria-pressed', 'true');
+          btnVpDesktop.classList.remove('active');
+          btnVpDesktop.setAttribute('aria-pressed', 'false');
+        });
+      }
+
+      if (btnQuoteProj) {
+        btnQuoteProj.addEventListener('click', function () {
+          const proj = PROJECTS[currentProjKey];
+          if (proj && dropdowns['c-type']) dropdowns['c-type'].setValue(proj.typeMatch);
+          document.getElementById('contacto').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+          setTimeout(() => cName.focus(), 300);
+        });
+      }
+      renderProject('monred');
+
+      /* =====================================================================
+         5. CUSTOM ACCESSIBLE DROPDOWNS
+         ===================================================================== */
+      function initDropdown(rootId, morphIcon, onChange) {
+        const root = document.getElementById(rootId);
+        const trigger = root.querySelector('.gdz-dd-trigger');
+        const valSpan = trigger.querySelector('span:first-child');
+        const options = Array.from(root.querySelectorAll('.gdz-dd-option'));
+        let focusIdx = options.findIndex((o) => o.getAttribute('aria-selected') === 'true');
+        if (focusIdx < 0) focusIdx = 0;
+
+        function setOpen(open) {
+          root.classList.toggle('open', open);
+          trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (morphIcon) morphIcon.morphTo(open ? 'chevronUp' : 'chevronDown');
+          if (open) highlightOption(focusIdx);
+        }
+
+        function highlightOption(idx) {
+          options.forEach((o, i) => o.classList.toggle('focused', i === idx));
+          focusIdx = idx;
+        }
+
+        function selectValue(val) {
+          root.setAttribute('data-value', val);
+          valSpan.textContent = val;
+          options.forEach(function (o, i) {
+            const match = o.getAttribute('data-val') === val;
+            o.setAttribute('aria-selected', match ? 'true' : 'false');
+            if (match) focusIdx = i;
+          });
+          setOpen(false);
+          if (onChange) onChange(val);
+        }
+
+        trigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const willOpen = !root.classList.contains('open');
+          closeAllDropdowns(rootId);
+          setOpen(willOpen);
+        });
+
+        trigger.addEventListener('keydown', function (e) {
+          const isOpen = root.classList.contains('open');
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (!isOpen) setOpen(true);
+            else highlightOption((focusIdx + 1) % options.length);
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (!isOpen) setOpen(true);
+            else highlightOption((focusIdx - 1 + options.length) % options.length);
+          } else if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            if (!isOpen) setOpen(true);
+            else selectValue(options[focusIdx].getAttribute('data-val'));
+          } else if (e.key === 'Escape' && isOpen) {
+            e.preventDefault();
+            setOpen(false);
+          }
+        });
+
+        options.forEach(function (opt, idx) {
+          opt.addEventListener('click', function (e) {
+            e.stopPropagation();
+            selectValue(opt.getAttribute('data-val'));
+            trigger.focus();
+          });
+          opt.addEventListener('mouseenter', function () {
+            highlightOption(idx);
+          });
+        });
+
+        return {
+          getValue: () => root.getAttribute('data-value'),
+          setValue: selectValue,
+          close: () => setOpen(false)
+        };
+      }
+
+      const dropdowns = {};
+      function closeAllDropdowns(exceptId) {
+        Object.keys(dropdowns).forEach(function (id) {
+          if (id !== exceptId) dropdowns[id].close();
+        });
+      }
+      document.addEventListener('click', function () {
+        closeAllDropdowns(null);
+      });
+
+      /* =====================================================================
+         6. CONTACT BRIEF BUILDER
+         ===================================================================== */
+      const GDZ_CONTACT = window.__GDZ_CONTACT__;
+
+      const cName = document.getElementById('c-name');
+      const cNotes = document.getElementById('c-notes');
+      const sumName = document.getElementById('sum-name');
+      const sumType = document.getElementById('sum-type');
+      const sumStage = document.getElementById('sum-stage');
+      const sumTime = document.getElementById('sum-time');
+      const btnCopy = document.getElementById('btn-copy-brief');
+      const btnWaBrief = document.getElementById('btn-wa-brief');
+      const btnMailBrief = document.getElementById('btn-mail-brief');
+      const labelCopy = document.getElementById('label-copy');
+      const toast = document.getElementById('toast');
+      let currentBriefText = '';
+
+      function updateBrief() {
+        const name = (cName.value || '').trim() || 'Por definir';
+        const type = dropdowns['c-type'] ? dropdowns['c-type'].getValue() : 'Sistema de gestión a medida';
+        const time = dropdowns['dd-time'] ? dropdowns['dd-time'].getValue() : 'Planificado (1–2 meses)';
+        const stage = dropdowns['dd-stage'] ? dropdowns['dd-stage'].getValue() : 'Operación activa / Sistematización';
+        const notes = (cNotes.value || '').trim() || 'Quisiera conversar sobre requerimientos y alcance.';
+        const msg =
+          'Hola equipo de GDZ Software Creation,\n' +
+          'Nombre / Empresa: ' + name + '\n' +
+          'Tipo de sistema: ' + type + '\n' +
+          'Etapa: ' + stage + '\n' +
+          'Plazo estimado: ' + time + '\n' +
+          'Detalle: ' + notes;
+        currentBriefText = msg;
+        if (sumName) sumName.textContent = name;
+        if (sumType) sumType.textContent = type;
+        if (sumStage) sumStage.textContent = stage;
+        if (sumTime) sumTime.textContent = time;
+        if (btnWaBrief) {
+          const waBase = GDZ_CONTACT.whatsappPhone ? ('https://wa.me/' + GDZ_CONTACT.whatsappPhone) : 'https://wa.me/';
+          btnWaBrief.href = waBase + '?text=' + encodeURIComponent(msg);
+        }
+        if (btnMailBrief) {
+          const subj = 'Solicitud de proyecto GDZ — ' + name;
+          btnMailBrief.href = 'mailto:' + GDZ_CONTACT.email + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(msg);
+        }
+      }
+
+      dropdowns['c-type'] = initDropdown('c-type', icDdType, updateBrief);
+      dropdowns['dd-time'] = initDropdown('dd-time', icDdTime, updateBrief);
+      dropdowns['dd-stage'] = initDropdown('dd-stage', icDdStage, updateBrief);
+
+      [cName, cNotes].forEach((el) => el.addEventListener('input', updateBrief));
+      updateBrief();
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+
+      function copySuccessUI() {
+        showToast('Resumen copiado al portapapeles');
+        if (icCopy) icCopy.morphTo('check');
+        labelCopy.textContent = 'Mensaje copiado';
+        setTimeout(function () {
+          if (icCopy) icCopy.morphTo('copy');
+          labelCopy.textContent = 'Copiar texto';
+        }, 2000);
+      }
+
+      btnCopy.addEventListener('click', function () {
+        const text = currentBriefText;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(copySuccessUI, () => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          copySuccessUI();
+        } catch (e) {
+          showToast('Selecciona el texto manualmente');
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* =====================================================================
+         7. CUSTOM MODALS (Project Details, Security, Privacy, Cookies, Terms)
+         ===================================================================== */
+      const modalBackdrop = document.getElementById('gdz-modal');
+      const modalDialog = modalBackdrop.querySelector('.modal-dialog');
+      const modalTitle = document.getElementById('modal-title');
+      const modalBody = document.getElementById('modal-body');
+      const modalFoot = document.getElementById('modal-foot');
+      const btnModalClose = document.getElementById('btn-modal-close');
+      let lastFocusedEl = null;
+
+      function openModal(opts) {
+        lastFocusedEl = document.activeElement;
+        modalTitle.textContent = opts.title;
+        if (modalDialog) modalDialog.classList.toggle('is-lightbox', Boolean(opts.lightbox));
+        if (icModalLead && opts.icon) icModalLead.morphTo(opts.icon);
+
+        modalBody.innerHTML = '';
+        if (typeof opts.body === 'function') opts.body(modalBody);
+
+        modalFoot.innerHTML = '';
+        if (typeof opts.footer === 'function') {
+          opts.footer(modalFoot);
+        } else {
+          const closeBtn = document.createElement('button');
+          closeBtn.type = 'button';
+          closeBtn.className = 'btn btn-sm primary';
+          closeBtn.textContent = 'Entendido';
+          closeBtn.addEventListener('click', closeModal);
+          modalFoot.appendChild(closeBtn);
+        }
+
+        modalBackdrop.classList.add('open');
+        modalBackdrop.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('locked');
+        btnModalClose.focus();
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove('open');
+        if (modalDialog) { modalDialog.classList.remove('is-lightbox'); modalDialog.style.transform = ''; }
+        modalBackdrop.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('locked');
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+          lastFocusedEl.focus();
+        }
+      }
+
+      btnModalClose.addEventListener('click', closeModal);
+
+      const modalHeadEl = modalBackdrop.querySelector('.modal-head');
+      if (modalHeadEl && modalDialog) {
+        let startY = 0;
+        let deltaY = 0;
+        modalHeadEl.addEventListener('touchstart', function (e) {
+          if (window.innerWidth > 680) return;
+          startY = e.touches[0].clientY;
+          deltaY = 0;
+        }, { passive: true });
+        modalHeadEl.addEventListener('touchmove', function (e) {
+          if (window.innerWidth > 680 || !startY) return;
+          deltaY = Math.max(0, e.touches[0].clientY - startY);
+          if (deltaY > 0) modalDialog.style.transform = 'translateY(' + deltaY + 'px)';
+        }, { passive: true });
+        modalHeadEl.addEventListener('touchend', function () {
+          if (window.innerWidth > 680) return;
+          if (deltaY > 90) {
+            closeModal();
+          } else {
+            modalDialog.style.transform = '';
+          }
+          startY = 0;
+          deltaY = 0;
+        });
+      }
+
+      modalBackdrop.addEventListener('click', function (e) {
+        if (e.target === modalBackdrop) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (modalBackdrop.classList.contains('open')) closeModal();
+          
+        } else if (e.key === 'Tab' && modalBackdrop.classList.contains('open')) {
+          const focusables = modalBackdrop.querySelectorAll('button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])');
+          if (focusables.length > 0) {
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+              e.preventDefault();
+              last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+        }
+      });
+
+      function addSection(parent, heading, textOrItems, isList) {
+        const wrap = document.createElement('div');
+        const h = document.createElement('h4');
+        h.textContent = heading;
+        wrap.appendChild(h);
+        if (isList) {
+          const ul = document.createElement('ul');
+          textOrItems.forEach(function (item) {
+            const li = document.createElement('li');
+            li.textContent = item;
+            ul.appendChild(li);
+          });
+          wrap.appendChild(ul);
+        } else {
+          const p = document.createElement('p');
+          p.textContent = textOrItems;
+          wrap.appendChild(p);
+        }
+        parent.appendChild(wrap);
+      }
+
+      // Project Detail Modal
+      btnOpenProjModal.addEventListener('click', function () {
+        const proj = PROJECTS[currentProjKey];
+        openModal({
+          title: proj.title + ' — Ficha técnica',
+          icon: 'layers',
+          body: function (body) {
+            addSection(body, 'Descripción técnica', proj.desc, false);
+            if (proj.stack && proj.stack.length) addSection(body, 'Stack verificado', proj.stack.join(' · '), false);
+            addSection(body, 'Clasificación', proj.cat + ' · ' + proj.focus, false);
+            addSection(body, 'Puntos clave de arquitectura', proj.details, true);
+            addSection(body, 'Repositorio de referencia', proj.url, false);
+          },
+          footer: function (foot) {
+            const closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'btn btn-sm';
+            closeBtn.textContent = 'Cerrar';
+            closeBtn.addEventListener('click', closeModal);
+
+            const quoteBtn = document.createElement('button');
+            quoteBtn.type = 'button';
+            quoteBtn.className = 'btn btn-sm primary';
+            quoteBtn.textContent = 'Cotizar sistema similar';
+            quoteBtn.addEventListener('click', function () {
+              dropdowns['c-type'].setValue(proj.typeMatch);
+              closeModal();
+              document.getElementById('contacto').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+              cName.focus();
+            });
+
+            foot.appendChild(closeBtn);
+            foot.appendChild(quoteBtn);
+          }
+        });
+      });
+
+      // Security Policy Modal
+      document.getElementById('btn-pol-security').addEventListener('click', function () {
+        openModal({
+          title: 'Política de Seguridad — GDZ Software Creation',
+          icon: 'shieldCheck',
+          body: function (body) {
+            addSection(body, '1. Principios de ingeniería segura', 'En GDZ aplicamos buenas prácticas de desarrollo desde la fase de arquitectura: principio de mínimo privilegio, validación estricta de entradas y separación clara entre entornos de prueba y producción.', false);
+            addSection(body, '2. Protección en tránsito y almacenamiento', [
+              'Comunicaciones cifradas mediante HTTPS/TLS en todos los servicios desplegados.',
+              'Gestión segura de credenciales y variables de entorno fuera del código fuente.',
+              'Respaldos periódicos y control de acceso basado en roles para plataformas de clientes.'
+            ], true);
+            addSection(body, '3. Divulgación responsable', 'Si detectas una vulnerabilidad o comportamiento anómalo en cualquiera de nuestros sistemas, repórtalo de forma privada al equipo (Guerrero, Delgado y Zapata) para su evaluación y corrección prioritaria sin exposición pública previa.', false);
+          }
+        });
+      });
+
+      // Privacy Policy Modal
+      document.getElementById('btn-pol-privacy').addEventListener('click', function () {
+        openModal({
+          title: 'Política de Privacidad',
+          icon: 'fileText',
+          body: function (body) {
+            addSection(body, '1. Datos recopilados', 'Este sitio informativo no ejecuta rastreadores publicitarios de terceros. Los datos ingresados en el generador de brief (nombre, tipo de sistema y descripción) se procesan únicamente en tu navegador para armar el mensaje que decides copiar y enviar.', false);
+            addSection(body, '2. Finalidad del tratamiento', 'Cuando contactas directamente al equipo de GDZ, la información suministrada se utiliza exclusivamente para evaluar requerimientos técnicos, preparar propuestas y dar soporte a proyectos contratados.', false);
+            addSection(body, '3. Derechos del titular', 'Puedes solicitar en cualquier momento la actualización o eliminación de la información compartida durante procesos comerciales o de soporte.', false);
+          }
+        });
+      });
+
+      // Terms Modal
+      document.getElementById('btn-pol-terms').addEventListener('click', function () {
+        openModal({
+          title: 'Términos de Uso',
+          icon: 'fileText',
+          body: function (body) {
+            addSection(body, '1. Propiedad intelectual', 'La marca GDZ Software Creation, su isotipo arquitectónico de tres trazos, tipografía y material visual son propiedad de Guerrero, Delgado y Zapata. Los proyectos mostrados representan trabajos de referencia desarrollados por el equipo.', false);
+            addSection(body, '2. Alcance de la información', 'Las vistas previas interactivas tienen fines demostrativos de estructura y experiencia de usuario. Los alcances, plazos y presupuestos finales se acuerdan por escrito en cada propuesta técnica.', false);
+          }
+        });
+      });
+
+      /* =====================================================================
+         8. COOKIE CONSENT BANNER & PREFERENCES MODAL
+         ===================================================================== */
+      function readConsent() {
+        try {
+          const raw = localStorage.getItem('gdz_cookie_consent');
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveConsent(prefs) {
+        try {
+          localStorage.setItem('gdz_cookie_consent', JSON.stringify({
+            essential: true,
+            preferences: Boolean(prefs.preferences),
+            analytics: Boolean(prefs.analytics),
+            updatedAt: new Date().toISOString()
+          }));
+        } catch (e) {}
+      }
+
+      function openCookiePrefsModal() {
+        const current = readConsent() || { essential: true, preferences: true, analytics: false };
+        openModal({
+          title: 'Configuración de Cookies',
+          icon: 'sliders',
+          body: function (body) {
+            const intro = document.createElement('p');
+            intro.textContent = 'Gestiona qué categorías de almacenamiento local y cookies puede utilizar este sitio. Las cookies esenciales garantizan el funcionamiento básico de la interfaz.';
+            body.appendChild(intro);
+
+            const makeSwitchRow = function (id, title, desc, checked, disabled) {
+              const row = document.createElement('div');
+              row.className = 'cookie-opt';
+
+              const info = document.createElement('div');
+              const strong = document.createElement('strong');
+              strong.textContent = title;
+              const p = document.createElement('p');
+              p.textContent = desc;
+              info.appendChild(strong);
+              info.appendChild(p);
+
+              const label = document.createElement('label');
+              label.className = 'switch';
+              label.setAttribute('aria-label', title);
+              const input = document.createElement('input');
+              input.type = 'checkbox';
+              input.id = id;
+              input.checked = checked;
+              input.disabled = Boolean(disabled);
+              const track = document.createElement('span');
+              track.className = 'switch-track';
+              label.appendChild(input);
+              label.appendChild(track);
+
+              row.appendChild(info);
+              row.appendChild(label);
+              return { row: row, input: input };
+            };
+
+            const rEss = makeSwitchRow('ck-ess', 'Cookies esenciales (siempre activas)', 'Necesarias para la navegación, apertura de modales y seguridad básica de la sesión.', true, true);
+            const rPref = makeSwitchRow('ck-pref', 'Preferencias de interfaz', 'Permiten recordar tu selección entre Modo Oscuro y Modo Claro entre visitas.', current.preferences, false);
+            const rAna = makeSwitchRow('ck-ana', 'Analítica técnica anónima', 'Métricas agregadas de rendimiento de carga sin perfiles publicitarios.', current.analytics, false);
+
+            body.appendChild(rEss.row);
+            body.appendChild(rPref.row);
+            body.appendChild(rAna.row);
+
+            body._inputs = { pref: rPref.input, ana: rAna.input };
+          },
+          footer: function (foot) {
+            const btnSave = document.createElement('button');
+            btnSave.type = 'button';
+            btnSave.className = 'btn btn-sm';
+            btnSave.textContent = 'Guardar selección';
+            btnSave.addEventListener('click', function () {
+              const ins = modalBody._inputs;
+              saveConsent({ preferences: ins.pref.checked, analytics: ins.ana.checked });
+              closeModal();
+              showToast('Preferencias de cookies guardadas');
+            });
+
+            const btnAll = document.createElement('button');
+            btnAll.type = 'button';
+            btnAll.className = 'btn btn-sm primary';
+            btnAll.textContent = 'Aceptar todas';
+            btnAll.addEventListener('click', function () {
+              saveConsent({ preferences: true, analytics: true });
+              closeModal();
+              showToast('Todas las cookies aceptadas');
+            });
+
+            foot.appendChild(btnSave);
+            foot.appendChild(btnAll);
+          }
+        });
+      }
+
+      // Cookie Policy Modal
+      document.getElementById('btn-pol-cookies').addEventListener('click', function () {
+        openModal({
+          title: 'Política de Cookies',
+          icon: 'sliders',
+          body: function (body) {
+            addSection(body, '1. Qué son y cómo las usamos', 'Utilizamos almacenamiento local del navegador (localStorage) y cookies técnicas mínimas para mantener tu preferencia de tema visual y registrar tu consentimiento.', false);
+            addSection(body, '2. Categorías', [
+              'Esenciales: requeridas para accesibilidad, modales y estado básico del sitio.',
+              'Preferencias: recuerdan si prefieres Modo Claro o Modo Oscuro.',
+              'Analítica técnica: opcional y desactivada por defecto hasta tu aprobación.'
+            ], true);
+          },
+          footer: function (foot) {
+            const btnCfg = document.createElement('button');
+            btnCfg.type = 'button';
+            btnCfg.className = 'btn btn-sm';
+            btnCfg.textContent = 'Configurar preferencias';
+            btnCfg.addEventListener('click', openCookiePrefsModal);
+
+            const btnOk = document.createElement('button');
+            btnOk.type = 'button';
+            btnOk.className = 'btn btn-sm primary';
+            btnOk.textContent = 'Cerrar';
+            btnOk.addEventListener('click', closeModal);
+
+            foot.appendChild(btnCfg);
+            foot.appendChild(btnOk);
+          }
+        });
+      });
+
+      document.getElementById('btn-open-cookie-prefs').addEventListener('click', openCookiePrefsModal);
+
+      /* =====================================================================
+         9. READING PROGRESS BAR (1px), SCROLL-SPY & SUBTLE SCROLL REVEALS
+         ===================================================================== */
+      const readProgress = document.getElementById('read-progress');
+      const btnTop = document.getElementById('btn-top');
+      const navAnchors = Array.from(document.querySelectorAll('.nav-links a'));
+      const trackedSections = ['sistemas', 'capacidades', 'metodo', 'contacto']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      function updateScrollUI() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = docH > 0 ? Math.max(0, Math.min(1, window.scrollY / docH)) : 0;
+        if (readProgress) readProgress.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+
+        let activeId = null;
+        const offset = window.scrollY + 140;
+        trackedSections.forEach(function (sec) {
+          if (sec.offsetTop <= offset) activeId = sec.id;
+        });
+        navAnchors.forEach(function (a) {
+          const isActive = a.getAttribute('href') === '#' + activeId;
+          a.classList.toggle('active', isActive);
+          if (isActive) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
+      }
+
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      if (btnTop) {
+        btnTop.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+        });
+      }
+
+      const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('revealed'));
+      } else {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+        revealEls.forEach(function (el, idx) {
+          if (el.classList.contains('spec-row')) {
+            el.style.transitionDelay = ((idx % 4) * 45) + 'ms';
+          }
+          io.observe(el);
+        });
+        const sistemasEl = document.getElementById('sistemas');
+        if (sistemasEl) {
+          const sparkIo = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              uiPreview.classList.toggle('offscreen', !entry.isIntersecting);
+            });
+          }, { threshold: 0.05 });
+          sparkIo.observe(sistemasEl);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
