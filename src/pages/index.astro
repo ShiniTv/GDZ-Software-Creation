@@ -1,6 +1,45 @@
 ---
 import '../styles/global.css';
 import { PROJECTS, GDZ_CONTACT } from '../data/projects';
+
+const siteOrigin = (Astro.site?.toString() || 'https://gdz-software-creation.vercel.app').replace(/\/$/, '');
+const canonicalUrl = `${siteOrigin}/`;
+const ogImageUrl = `${siteOrigin}/og-gdz.png`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${siteOrigin}/#organization`,
+      name: 'GDZ Software Creation',
+      alternateName: 'Guerrero, Delgado y Zapata',
+      url: canonicalUrl,
+      logo: ogImageUrl,
+      image: ogImageUrl,
+      email: GDZ_CONTACT.email,
+      telephone: `+${GDZ_CONTACT.whatsappPhone}`,
+      description:
+        'Estudio de ingeniería de software a la medida: plataformas operativas, auditoría de redes en Rust y sistemas web con TypeScript, Astro, React y Supabase.',
+      areaServed: ['Venezuela', 'Latinoamérica', 'Remoto'],
+      sameAs: ['https://github.com/ShiniTv'],
+      founders: [
+        { '@type': 'Person', name: 'Zapata', jobTitle: 'CEO, Administración y Finanzas' },
+        { '@type': 'Person', name: 'Guerrero', jobTitle: 'Estrategia Comercial y Marketing' },
+        { '@type': 'Person', name: 'Delgado', jobTitle: 'Arquitectura y Desarrollo de Software' }
+      ],
+      knowsAbout: ['TypeScript', 'Rust', 'Astro', 'React', 'Supabase', 'PostgreSQL', 'Auditoría de Redes', 'Sistemas Web a la Medida']
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteOrigin}/#website`,
+      url: canonicalUrl,
+      name: 'GDZ Software Creation',
+      inLanguage: 'es',
+      publisher: { '@id': `${siteOrigin}/#organization` }
+    }
+  ]
+};
 ---
 
 <!DOCTYPE html>
@@ -8,17 +47,33 @@ import { PROJECTS, GDZ_CONTACT } from '../data/projects';
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GDZ Software Creation — Sistemas Web e Ingeniería a la Medida</title>
-  <meta name="description" content="Software operativo, auditoría de red y sistemas web a la medida con TypeScript, Rust, Astro y Supabase. Guerrero, Delgado y Zapata." />
+  <title>GDZ Software Creation — Software Operativo, Redes y Sistemas Web a la Medida</title>
+  <meta name="description" content="Desarrollo de software a la medida en Venezuela y Latinoamérica: plataformas operativas, auditoría de redes en Rust y sistemas web con TypeScript, Astro y Supabase." />
+  <meta name="author" content="GDZ Software Creation — Guerrero, Delgado y Zapata" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href={canonicalUrl} />
+
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="GDZ Software Creation — Sistemas Web e Ingeniería a la Medida" />
-  <meta property="og:description" content="Software operativo, auditoría de red y sistemas web a la medida. Mon-red, GymApure, Cari Salty Food y Blog Andrea." />
-  <meta property="og:image" content="/og-gdz.png" />
+  <meta property="og:locale" content="es_VE" />
+  <meta property="og:site_name" content="GDZ Software Creation" />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:title" content="GDZ Software Creation — Ingeniería de Software a la Medida" />
+  <meta property="og:description" content="Plataformas operativas, auditoría de redes y sistemas web en producción (Mon-red, GymApure, Cari Salty Food, Blog Andrea)." />
+  <meta property="og:image" content={ogImageUrl} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="GDZ Software Creation — Guerrero, Delgado y Zapata" />
+
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="/og-gdz.png" />
+  <meta name="twitter:title" content="GDZ Software Creation — Ingeniería de Software a la Medida" />
+  <meta name="twitter:description" content="Software operativo, auditoría de red y sistemas web a la medida con TypeScript, Rust, Astro y Supabase." />
+  <meta name="twitter:image" content={ogImageUrl} />
+
   <meta name="theme-color" content="#0A0A0B" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" href="/og-gdz.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
