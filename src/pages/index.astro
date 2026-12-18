@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { PROJECTS, GDZ_CONTACT } from '../data/projects';
+import { UI_TRANSLATIONS, LANG_META } from '../i18n/translations';
 
 const siteOrigin = (Astro.site?.toString() || 'https://gdz-software-creation.vercel.app').replace(/\/$/, '');
 const canonicalUrl = `${siteOrigin}/`;
@@ -35,7 +36,7 @@ const jsonLd = {
       '@id': `${siteOrigin}/#website`,
       url: canonicalUrl,
       name: 'GDZ Software Creation',
-      inLanguage: 'es',
+      inLanguage: ['es', 'en', 'pt', 'de', 'it'],
       publisher: { '@id': `${siteOrigin}/#organization` }
     }
   ]
@@ -96,13 +97,26 @@ const jsonLd = {
         </a>
 
         <div id="nav-links" class="nav-links">
-          <a href="#sistemas">Sistemas</a>
-          <a href="#capacidades">Capacidades</a>
-          <a href="#metodo">Método</a>
-          <a href="#contacto">Contacto</a>
+          <a href="#sistemas" data-i18n="nav.systems">Sistemas</a>
+          <a href="#capacidades" data-i18n="nav.capabilities">Capacidades</a>
+          <a href="#metodo" data-i18n="nav.method">Método</a>
+          <a href="#contacto" data-i18n="nav.contact">Contacto</a>
         </div>
 
         <div class="nav-actions">
+          <div id="lang-dd" class="lang-dd">
+            <button id="btn-lang" class="btn btn-sm lang-trigger mono" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma / Language">
+              <span id="lang-cur">ES</span>
+              <span id="icon-dd-lang" class="morph-slot"></span>
+            </button>
+            <div class="lang-menu" role="listbox" aria-label="Idioma / Language">
+              <button class="lang-opt" type="button" role="option" data-lang="es" aria-selected="true"><span class="mono">ES</span><span>Español</span></button>
+              <button class="lang-opt" type="button" role="option" data-lang="en" aria-selected="false"><span class="mono">EN</span><span>English</span></button>
+              <button class="lang-opt" type="button" role="option" data-lang="pt" aria-selected="false"><span class="mono">PT</span><span>Português</span></button>
+              <button class="lang-opt" type="button" role="option" data-lang="de" aria-selected="false"><span class="mono">DE</span><span>Deutsch</span></button>
+              <button class="lang-opt" type="button" role="option" data-lang="it" aria-selected="false"><span class="mono">IT</span><span>Italiano</span></button>
+            </div>
+          </div>
           <button id="btn-theme" class="btn btn-sm" type="button" aria-label="Cambiar tema visual">
             <span id="icon-theme" class="morph-slot"></span>
             <span id="label-theme">Modo Claro</span>
@@ -126,18 +140,18 @@ const jsonLd = {
               <span class="line"></span>
               <span>GUERRERO · DELGADO · ZAPATA</span>
             </div>
-            <h1>Software operativo, auditoría de red y sistemas web a la medida.</h1>
-            <p class="lead">Diseñamos y programamos plataformas con TypeScript, Rust, Astro y Supabase para empresas que necesitan control diario, velocidad y código propio.</p>
+            <h1 data-i18n="hero.h1">Software operativo, auditoría de red y sistemas web a la medida.</h1>
+            <p class="lead" data-i18n="hero.lead">Diseñamos y programamos plataformas con TypeScript, Rust, Astro y Supabase para empresas que necesitan control diario, velocidad y código propio.</p>
             <div class="hero-actions">
               <a href="#contacto" class="btn primary">
-                <span>Cotizar un proyecto</span>
+                <span data-i18n="hero.ctaPrimary">Cotizar un proyecto</span>
                 <span id="icon-hero-cta" class="morph-slot"></span>
               </a>
-              <a href="#sistemas" class="btn">Explorar repositorios</a>
+              <a href="#sistemas" class="btn" data-i18n="hero.ctaSecondary">Explorar repositorios</a>
             </div>
             <div class="hero-meta">
-              <div><strong>4 sistemas en producción</strong>Mon-red · GymApure · Cari Salty · Blog Andrea</div>
-              <div><strong>Stack principal</strong>TypeScript · Rust · Astro · React · Supabase</div>
+              <div><strong data-i18n="hero.meta1Title">4 sistemas en producción</strong><span data-i18n="hero.meta1Desc">Mon-red · GymApure · Cari Salty · Blog Andrea</span></div>
+              <div><strong data-i18n="hero.meta2Title">Stack principal</strong><span data-i18n="hero.meta2Desc">TypeScript · Rust · Astro · React · Supabase</span></div>
             </div>
           </div>
 
@@ -161,8 +175,8 @@ const jsonLd = {
               <text id="h-sub" x="238" y="194" fill="var(--muted)" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="500" letter-spacing="6.8">SOFTWARE CREATION</text>
             </svg>
             <div class="stage-bar mono">
-              <span>GDZ · ARQUITECTURA DE SOFTWARE</span>
-              <span>SISTEMAS A MEDIDA</span>
+              <span data-i18n="hero.stageLeft">GDZ · ARQUITECTURA DE SOFTWARE</span>
+              <span data-i18n="hero.stageRight">SISTEMAS A MEDIDA</span>
             </div>
           </div>
         </div>
@@ -174,10 +188,10 @@ const jsonLd = {
       <div class="container">
         <div class="sec-header" data-reveal>
           <div>
-            <span class="sec-label mono">Sistemas en producción</span>
-            <h2>Sistemas en producción y código abierto</h2>
+            <span class="sec-label mono" data-i18n="showcase.label">Sistemas en producción</span>
+            <h2 data-i18n="showcase.h2">Sistemas en producción y código abierto</h2>
           </div>
-          <p>Inspecciona los repositorios reales, el stack utilizado y los despliegues activos desarrollados por GDZ.</p>
+          <p data-i18n="showcase.desc">Inspecciona los repositorios reales, el stack utilizado y los despliegues activos desarrollados por GDZ.</p>
         </div>
 
         <div class="showcase-tabs" role="tablist" aria-label="Proyectos de GDZ">
@@ -193,12 +207,12 @@ const jsonLd = {
             <a id="win-url" class="win-url-link" href="https://github.com/ShiniTv/Mon-red" target="_blank" rel="noopener noreferrer">github.com/ShiniTv/Mon-red</a>
             <div style="display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <div class="vp-toggle" role="group" aria-label="Vista previa responsiva">
-                <button id="btn-vp-desktop" class="vp-btn active" type="button" aria-pressed="true">Escritorio</button>
-                <button id="btn-vp-mobile" class="vp-btn" type="button" aria-pressed="false">Móvil</button>
+                <button id="btn-vp-desktop" class="vp-btn active" type="button" aria-pressed="true" data-i18n="showcase.desktop">Escritorio</button>
+                <button id="btn-vp-mobile" class="vp-btn" type="button" aria-pressed="false" data-i18n="showcase.mobile">Móvil</button>
               </div>
               <button id="btn-open-proj-modal" class="btn btn-sm" type="button">
                 <span id="icon-proj-modal" class="morph-slot"></span>
-                <span>Ficha técnica</span>
+                <span data-i18n="showcase.techSheet">Ficha técnica</span>
               </button>
             </div>
           </div>
@@ -211,11 +225,11 @@ const jsonLd = {
               </div>
               <div style="display: flex; flex-direction: column; gap: 14px;">
                 <div class="project-meta-list mono">
-                  <div class="project-meta-row"><span>Categoría</span><span id="proj-cat">Infraestructura y Redes</span></div>
-                  <div class="project-meta-row"><span>Enfoque</span><span id="proj-focus">Panel técnico / Monitoreo</span></div>
+                  <div class="project-meta-row"><span data-i18n="showcase.catLabel">Categoría</span><span id="proj-cat">Infraestructura y Redes</span></div>
+                  <div class="project-meta-row"><span data-i18n="showcase.focusLabel">Enfoque</span><span id="proj-focus">Panel técnico / Monitoreo</span></div>
                 </div>
                 <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-                  <button id="btn-quote-proj" class="btn btn-sm primary" type="button" style="flex: 1 1 160px;">Cotizar sistema similar</button>
+                  <button id="btn-quote-proj" class="btn btn-sm primary" type="button" style="flex: 1 1 160px;" data-i18n="showcase.quoteBtn">Cotizar sistema similar</button>
                   <a id="btn-live-proj" class="btn btn-sm live-link-btn" href="https://github.com/ShiniTv/Mon-red" target="_blank" rel="noopener noreferrer" style="flex: 1 1 130px;">Ver repositorio</a>
                 </div>
               </div>
@@ -233,9 +247,9 @@ const jsonLd = {
       <div class="container">
         <div class="cap-asymmetric" data-reveal>
           <div class="cap-lead-box">
-            <span class="sec-label mono">Capacidades técnicas</span>
-            <h3>Ingeniería de punta a punta</h3>
-            <p>Construimos desde el agente local o base de datos relacional hasta la interfaz web final, eligiendo el lenguaje adecuado para cada carga de trabajo.</p>
+            <span class="sec-label mono" data-i18n="capabilities.label">Capacidades técnicas</span>
+            <h3 data-i18n="capabilities.h3Lead">Ingeniería de punta a punta</h3>
+            <p data-i18n="capabilities.pLead">Construimos desde el agente local o base de datos relacional hasta la interfaz web final, eligiendo el lenguaje adecuado para cada carga de trabajo.</p>
             <div class="cap-stack-list mono">
               <span class="stack-tag">TypeScript</span>
               <span class="stack-tag">Rust</span>
@@ -250,22 +264,22 @@ const jsonLd = {
             <div class="spec-row" style="grid-template-columns: 56px 1fr; padding: 18px 0;">
               <span class="spec-num mono">01</span>
               <div>
-                <h3 class="spec-title" style="margin-bottom: 4px;">Plataformas operativas y PWAs</h3>
-                <p class="spec-desc">Control de membresías, roles, MFA, cobros y colas en segundo plano con TypeScript y PostgreSQL.</p>
+                <h3 class="spec-title" style="margin-bottom: 4px;" data-i18n="capabilities.r1Title">Plataformas operativas y PWAs</h3>
+                <p class="spec-desc" data-i18n="capabilities.r1Desc">Control de membresías, roles, MFA, cobros y colas en segundo plano con TypeScript y PostgreSQL.</p>
               </div>
             </div>
             <div class="spec-row" style="grid-template-columns: 56px 1fr; padding: 18px 0;">
               <span class="spec-num mono">02</span>
               <div>
-                <h3 class="spec-title" style="margin-bottom: 4px;">Auditoría de red y agentes locales</h3>
-                <p class="spec-desc">Agentes en Rust, instaladores Windows y portales de tickets conectados a alertas automáticas por WhatsApp.</p>
+                <h3 class="spec-title" style="margin-bottom: 4px;" data-i18n="capabilities.r2Title">Auditoría de red y agentes locales</h3>
+                <p class="spec-desc" data-i18n="capabilities.r2Desc">Agentes en Rust, instaladores Windows y portales de tickets conectados a alertas automáticas por WhatsApp.</p>
               </div>
             </div>
             <div class="spec-row" style="grid-template-columns: 56px 1fr; padding: 18px 0;">
               <span class="spec-num mono">03</span>
               <div>
-                <h3 class="spec-title" style="margin-bottom: 4px;">Comercio gastronómico y editorial</h3>
-                <p class="spec-desc">Menús con QR por mesa, tickets térmicos (58/80 mm) y blogs de fotografía de carga instantánea con Astro.</p>
+                <h3 class="spec-title" style="margin-bottom: 4px;" data-i18n="capabilities.r3Title">Comercio gastronómico y editorial</h3>
+                <p class="spec-desc" data-i18n="capabilities.r3Desc">Menús con QR por mesa, tickets térmicos (58/80 mm) y blogs de fotografía de carga instantánea con Astro.</p>
               </div>
             </div>
           </div>
@@ -278,46 +292,46 @@ const jsonLd = {
       <div class="container">
         <div class="sec-header" data-reveal>
           <div>
-            <span class="sec-label mono">Método de trabajo</span>
-            <h2>Proceso de entrega semanal</h2>
+            <span class="sec-label mono" data-i18n="method.label">Método de trabajo</span>
+            <h2 data-i18n="method.h2">Proceso de entrega semanal</h2>
           </div>
-          <p>Tres etapas claras con entregas visibles cada semana para que nunca pierdas control sobre el avance.</p>
+          <p data-i18n="method.desc">Tres etapas claras con entregas visibles cada semana para que nunca pierdas control sobre el avance.</p>
         </div>
 
         <div class="spec-list">
           <div class="spec-row" data-reveal>
-            <span class="spec-num mono">FASE 01</span>
-            <h3 class="spec-title">Arquitectura y alcance</h3>
-            <p class="spec-desc">Definimos requerimientos, modelo de datos y entregables exactos antes de escribir la primera línea de código.</p>
+            <span class="spec-num mono" data-i18n="method.f1Num">FASE 01</span>
+            <h3 class="spec-title" data-i18n="method.f1Title">Arquitectura y alcance</h3>
+            <p class="spec-desc" data-i18n="method.f1Desc">Definimos requerimientos, modelo de datos y entregables exactos antes de escribir la primera línea de código.</p>
           </div>
           <div class="spec-row" data-reveal>
-            <span class="spec-num mono">FASE 02</span>
-            <h3 class="spec-title">Desarrollo por módulos</h3>
-            <p class="spec-desc">Construcción iterativa con acceso a ambiente de pruebas para validar cada pantalla y flujo con tu equipo.</p>
+            <span class="spec-num mono" data-i18n="method.f2Num">FASE 02</span>
+            <h3 class="spec-title" data-i18n="method.f2Title">Desarrollo por módulos</h3>
+            <p class="spec-desc" data-i18n="method.f2Desc">Construcción iterativa con acceso a ambiente de pruebas para validar cada pantalla y flujo con tu equipo.</p>
           </div>
           <div class="spec-row" data-reveal>
-            <span class="spec-num mono">FASE 03</span>
-            <h3 class="spec-title">Despliegue y soporte</h3>
-            <p class="spec-desc">Puesta en marcha en servidor, respaldos automatizados, capacitación práctica y soporte post-lanzamiento.</p>
+            <span class="spec-num mono" data-i18n="method.f3Num">FASE 03</span>
+            <h3 class="spec-title" data-i18n="method.f3Title">Despliegue y soporte</h3>
+            <p class="spec-desc" data-i18n="method.f3Desc">Puesta en marcha en servidor, respaldos automatizados, capacitación práctica y soporte post-lanzamiento.</p>
           </div>
         </div>
 
         <div class="team-roster" data-reveal>
-          <span class="sec-label mono" style="margin-bottom: 16px;">Socios · Guerrero, Delgado y Zapata</span>
+          <span class="sec-label mono" style="margin-bottom: 16px;" data-i18n="method.teamLabel">Socios · Guerrero, Delgado y Zapata</span>
           <div class="team-row">
             <span class="team-name">Zapata</span>
-            <span class="team-role mono">CEO · ADMINISTRACIÓN Y FINANZAS</span>
-            <p class="team-desc">Dirección ejecutiva, gestión financiera y administración operativa de cada proyecto para asegurar cumplimiento y viabilidad.</p>
+            <span class="team-role mono" data-i18n="method.zapataRole">CEO · ADMINISTRACIÓN Y FINANZAS</span>
+            <p class="team-desc" data-i18n="method.zapataDesc">Dirección ejecutiva, gestión financiera y administración operativa de cada proyecto para asegurar cumplimiento y viabilidad.</p>
           </div>
           <div class="team-row">
             <span class="team-name">Guerrero</span>
-            <span class="team-role mono">ESTRATEGIA COMERCIAL Y MARKETING</span>
-            <p class="team-desc">Publicidad, expansión a nuevos mercados, prospección y cierre de alianzas comerciales con clientes potenciales.</p>
+            <span class="team-role mono" data-i18n="method.guerreroRole">ESTRATEGIA COMERCIAL Y MARKETING</span>
+            <p class="team-desc" data-i18n="method.guerreroDesc">Publicidad, expansión a nuevos mercados, prospección y cierre de alianzas comerciales con clientes potenciales.</p>
           </div>
           <div class="team-row">
             <span class="team-name">Delgado</span>
-            <span class="team-role mono">ARQUITECTURA Y DESARROLLO</span>
-            <p class="team-desc">Análisis técnico, diseño de sistema y programación a la medida para transformar la idea del cliente en software funcional.</p>
+            <span class="team-role mono" data-i18n="method.delgadoRole">ARQUITECTURA Y DESARROLLO</span>
+            <p class="team-desc" data-i18n="method.delgadoDesc">Análisis técnico, diseño de sistema y programación a la medida para transformar la idea del cliente en software funcional.</p>
           </div>
         </div>
       </div>
@@ -328,22 +342,22 @@ const jsonLd = {
       <div class="container">
         <div class="sec-header" data-reveal>
           <div>
-            <span class="sec-label mono">Contacto directo</span>
-            <h2>Prepara tu solicitud de proyecto</h2>
+            <span class="sec-label mono" data-i18n="contact.label">Contacto directo</span>
+            <h2 data-i18n="contact.h2">Prepara tu solicitud de proyecto</h2>
           </div>
-          <p>Completa los campos para armar un resumen estructurado y enviarlo directo al equipo de GDZ por WhatsApp o correo.</p>
+          <p data-i18n="contact.desc">Completa los campos para armar un resumen estructurado y enviarlo directo al equipo de GDZ por WhatsApp o correo.</p>
         </div>
 
         <div class="contact-layout">
           <div>
             <div class="field">
-              <label for="c-name">Nombre o empresa</label>
-              <input id="c-name" class="input" type="text" placeholder="Ej. Andrés / GymApure" />
+              <label for="c-name" data-i18n="contact.nameLabel">Nombre o empresa</label>
+              <input id="c-name" class="input" type="text" placeholder="Ej. Andrés / GymApure" data-i18n-placeholder="contact.namePh" />
             </div>
 
             <!-- CUSTOM DROPDOWN 1 -->
             <div class="field">
-              <span id="lbl-c-type" class="field-label">Tipo de sistema</span>
+              <span id="lbl-c-type" class="field-label" data-i18n="contact.typeLabel">Tipo de sistema</span>
               <div id="c-type" class="gdz-dropdown" data-value="Sistema de gestión a medida">
                 <button id="dd-type-btn" class="gdz-dd-trigger" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbl-c-type dd-type-val">
                   <span id="dd-type-val">Sistema de gestión a medida</span>
@@ -372,7 +386,7 @@ const jsonLd = {
 
             <!-- CUSTOM DROPDOWN 2 -->
             <div class="field">
-              <span id="lbl-c-time" class="field-label">Plazo estimado</span>
+              <span id="lbl-c-time" class="field-label" data-i18n="contact.timeLabel">Plazo estimado</span>
               <div id="dd-time" class="gdz-dropdown" data-value="Planificado (1–2 meses)">
                 <button id="dd-time-btn" class="gdz-dd-trigger" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbl-c-time dd-time-val">
                   <span id="dd-time-val">Planificado (1–2 meses)</span>
@@ -396,7 +410,7 @@ const jsonLd = {
             </div>
 
             <div class="field">
-              <span id="lbl-c-stage" class="field-label">Etapa del proyecto</span>
+              <span id="lbl-c-stage" class="field-label" data-i18n="contact.stageLabel">Etapa del proyecto</span>
               <div id="dd-stage" class="gdz-dropdown" data-value="Operación activa / Sistematización">
                 <button id="dd-stage-btn" class="gdz-dd-trigger" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbl-c-stage dd-stage-val">
                   <span id="dd-stage-val">Operación activa / Sistematización</span>
@@ -420,38 +434,38 @@ const jsonLd = {
             </div>
 
             <div class="field">
-              <label for="c-notes">Qué problema quieres resolver</label>
-              <textarea id="c-notes" class="textarea" placeholder="Describe brevemente los módulos o procesos que necesitas..."></textarea>
+              <label for="c-notes" data-i18n="contact.notesLabel">Qué problema quieres resolver</label>
+              <textarea id="c-notes" class="textarea" placeholder="Describe brevemente los módulos o procesos que necesitas..." data-i18n-placeholder="contact.notesPh"></textarea>
             </div>
           </div>
 
           <div class="brief-panel">
             <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px;">
-              <span class="sec-label mono" style="margin-bottom: 0;">Resumen de solicitud</span>
-              <span class="mono" style="font-size: 11px; color: var(--muted);">Evaluación sin costo</span>
+              <span class="sec-label mono" style="margin-bottom: 0;" data-i18n="contact.sumTitle">Resumen de solicitud</span>
+              <span class="mono" style="font-size: 11px; color: var(--muted);" data-i18n="contact.sumFree">Evaluación sin costo</span>
             </div>
             <div class="brief-summary">
-              <div class="brief-summary-row"><span>Solicitante</span><span id="sum-name">Por definir</span></div>
-              <div class="brief-summary-row"><span>Tipo</span><span id="sum-type">Sistema de gestión a medida</span></div>
-              <div class="brief-summary-row"><span>Etapa</span><span id="sum-stage">Operación activa / Sistematización</span></div>
-              <div class="brief-summary-row"><span>Plazo</span><span id="sum-time">Planificado (1–2 meses)</span></div>
+              <div class="brief-summary-row"><span data-i18n="contact.sumName">Solicitante</span><span id="sum-name">Por definir</span></div>
+              <div class="brief-summary-row"><span data-i18n="contact.sumType">Tipo</span><span id="sum-type">Sistema de gestión a medida</span></div>
+              <div class="brief-summary-row"><span data-i18n="contact.sumStage">Etapa</span><span id="sum-stage">Operación activa / Sistematización</span></div>
+              <div class="brief-summary-row"><span data-i18n="contact.sumTime">Plazo</span><span id="sum-time">Planificado (1–2 meses)</span></div>
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 10px;">
               <a id="btn-wa-brief" class="btn primary" href="https://wa.me/584243312500" target="_blank" rel="noopener noreferrer" style="flex: 1 1 180px;">
-                <span>Enviar por WhatsApp</span>
+                <span data-i18n="contact.btnWa">Enviar por WhatsApp</span>
                 <span id="icon-wa-arrow" class="morph-slot hover-arrow"></span>
               </a>
               <a id="btn-mail-brief" class="btn" href="mailto:gdzsoftwarecreation@gmail.com" style="flex: 1 1 150px;">
-                <span>Enviar por correo</span>
+                <span data-i18n="contact.btnMail">Enviar por correo</span>
                 <span id="icon-mail-arrow" class="morph-slot hover-arrow"></span>
               </a>
               <button id="btn-copy-brief" class="btn" type="button" style="flex: 1 1 140px;">
                 <span id="icon-copy" class="morph-slot"></span>
-                <span id="label-copy">Copiar texto</span>
+                <span id="label-copy" data-i18n="contact.btnCopy">Copiar texto</span>
               </button>
             </div>
             <div class="sla-note mono">
-              <span>+58 424-3312500 · gdzsoftwarecreation@gmail.com · Respuesta &lt; 24 h</span>
+              <span data-i18n="contact.sla">+58 424-3312500 · gdzsoftwarecreation@gmail.com · Respuesta &lt; 24 h</span>
             </div>
           </div>
         </div>
@@ -464,27 +478,27 @@ const jsonLd = {
       <div class="foot-grid">
         <div>
           <span class="foot-col-title mono">GDZ Software Creation</span>
-          <p style="color: var(--muted); max-width: 36ch; line-height: 1.6;">Ingeniería de software a la medida por Guerrero, Delgado y Zapata. Sistemas web, monitoreo de redes y plataformas operativas.</p>
+          <p style="color: var(--muted); max-width: 36ch; line-height: 1.6;" data-i18n="footer.desc">Ingeniería de software a la medida por Guerrero, Delgado y Zapata. Sistemas web, monitoreo de redes y plataformas operativas.</p>
         </div>
         <div>
-          <span class="foot-col-title mono">Navegación y código</span>
+          <span class="foot-col-title mono" data-i18n="footer.colNav">Navegación y código</span>
           <div class="foot-col-links">
-            <a class="link-btn" href="#sistemas">Sistemas en producción</a>
-            <a class="link-btn" href="#capacidades">Capacidades técnicas</a>
-            <a class="link-btn" href="#contacto">Cotizar proyecto</a>
+            <a class="link-btn" href="#sistemas" data-i18n="footer.navSys">Sistemas en producción</a>
+            <a class="link-btn" href="#capacidades" data-i18n="footer.navCap">Capacidades técnicas</a>
+            <a class="link-btn" href="#contacto" data-i18n="footer.navQuote">Cotizar proyecto</a>
             <a class="link-btn mono" href="https://github.com/ShiniTv" target="_blank" rel="noopener noreferrer">github.com/ShiniTv</a>
             <a class="link-btn mono" href="https://wa.me/584243312500" target="_blank" rel="noopener noreferrer">+58 424-3312500</a>
             <a class="link-btn mono" href="mailto:gdzsoftwarecreation@gmail.com">gdzsoftwarecreation@gmail.com</a>
           </div>
         </div>
         <div>
-          <span class="foot-col-title mono">Legal y privacidad</span>
+          <span class="foot-col-title mono" data-i18n="footer.colLegal">Legal y privacidad</span>
           <div class="foot-col-links">
-            <button id="btn-pol-security" class="link-btn" type="button">Política de Seguridad</button>
-            <button id="btn-pol-privacy" class="link-btn" type="button">Privacidad</button>
-            <button id="btn-pol-cookies" class="link-btn" type="button">Política de Cookies</button>
-            <button id="btn-pol-terms" class="link-btn" type="button">Términos de Uso</button>
-            <button id="btn-open-cookie-prefs" class="link-btn" type="button">Preferencias locales</button>
+            <button id="btn-pol-security" class="link-btn" type="button" data-i18n="footer.sec">Política de Seguridad</button>
+            <button id="btn-pol-privacy" class="link-btn" type="button" data-i18n="footer.priv">Privacidad</button>
+            <button id="btn-pol-cookies" class="link-btn" type="button" data-i18n="footer.cookies">Política de Cookies</button>
+            <button id="btn-pol-terms" class="link-btn" type="button" data-i18n="footer.terms">Términos de Uso</button>
+            <button id="btn-open-cookie-prefs" class="link-btn" type="button" data-i18n="footer.prefs">Preferencias locales</button>
           </div>
         </div>
       </div>
@@ -492,7 +506,7 @@ const jsonLd = {
         <span>© 2026 GDZ Software Creation · Guerrero, Delgado y Zapata</span>
         <button id="btn-top" class="btn btn-sm" type="button" aria-label="Volver al inicio">
           <span id="icon-top" class="morph-slot"></span>
-          <span>Arriba</span>
+          <span data-i18n="footer.top">Arriba</span>
         </button>
       </div>
     </div>
@@ -516,13 +530,32 @@ const jsonLd = {
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite">Resumen copiado al portapapeles</div>
-  <script is:inline define:vars={{ PROJECTS, GDZ_CONTACT }}>
+  <script is:inline define:vars={{ PROJECTS, GDZ_CONTACT, UI_TRANSLATIONS }}>
     window.__GDZ_PROJECTS__ = PROJECTS;
     window.__GDZ_CONTACT__ = GDZ_CONTACT;
+    window.__GDZ_I18N__ = UI_TRANSLATIONS;
   </script>
   <script is:inline>
     (function () {
       const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const I18N = window.__GDZ_I18N__ || {};
+      const SUPPORTED_LANGS = ['es', 'en', 'pt', 'de', 'it'];
+      let currentLang = 'es';
+      function getT() { return I18N[currentLang] || I18N.es; }
+
+      function detectInitialLang() {
+        try {
+          const urlLang = new URLSearchParams(window.location.search).get('lang');
+          if (urlLang && SUPPORTED_LANGS.indexOf(urlLang) !== -1) return urlLang;
+          const saved = localStorage.getItem('gdz_lang');
+          if (saved && SUPPORTED_LANGS.indexOf(saved) !== -1) return saved;
+        } catch (e) {}
+        const navLang = (navigator.language || 'es').slice(0, 2).toLowerCase();
+        return SUPPORTED_LANGS.indexOf(navLang) !== -1 ? navLang : 'es';
+      }
+      currentLang = detectInitialLang();
+
 
       /* =====================================================================
          1. LIGHTWEIGHT SVG ICON ENGINE (60fps GPU transforms, 0 DOM thrashing)
@@ -622,6 +655,7 @@ const jsonLd = {
         };
       }
 
+      const icDdLang = createMorphIcon('icon-dd-lang', 'chevronDown', { size: 13 });
       const icTheme = createMorphIcon('icon-theme', 'sun', { size: 15 });
       const icMenu = createMorphIcon('icon-menu', 'menu', { size: 16 });
       const icHeroCta = createMorphIcon('icon-hero-cta', 'arrowRight', { size: 15 });
@@ -756,7 +790,8 @@ const jsonLd = {
       const themeMeta = document.querySelector('meta[name="theme-color"]');
       function applyTheme(light) {
         document.documentElement.classList.toggle('light', light);
-        labelTheme.textContent = light ? 'Modo Oscuro' : 'Modo Claro';
+        const tTheme = getT();
+        labelTheme.textContent = light ? tTheme.nav.dark : tTheme.nav.light;
         if (icTheme) icTheme.morphTo(light ? 'moon' : 'sun');
         if (themeMeta) themeMeta.setAttribute('content', light ? '#FAFAFA' : '#0A0A0B');
       }
@@ -850,8 +885,10 @@ const jsonLd = {
       const uiPreview = document.getElementById('ui-preview');
 
       function renderProject(key) {
-        const data = PROJECTS[key];
-        if (!data) return;
+        const baseData = PROJECTS[key];
+        if (!baseData) return;
+        const pLoc = (getT().projects && getT().projects[key]) || {};
+        const data = Object.assign({}, baseData, pLoc);
         currentProjKey = key;
         if (switchTimer) {
           clearTimeout(switchTimer);
@@ -943,7 +980,8 @@ const jsonLd = {
 
             const cap = document.createElement('div');
             cap.className = 'ui-shot-cap mono';
-            cap.innerHTML = '<span>PRODUCCIÓN REAL</span><span>Ampliar vista ↗</span>';
+            const shT = getT().showcase;
+            cap.innerHTML = '<span>' + shT.prodBadge + '</span><span>' + shT.zoomHint + '</span>';
 
             trigger.appendChild(imgD);
             trigger.appendChild(imgM);
@@ -951,7 +989,8 @@ const jsonLd = {
             trigger.addEventListener('click', function () {
               const isMob = uiPreview.classList.contains('mobile-mode') || window.innerWidth <= 680;
               const src = isMob ? data.screenshots.mobile : data.screenshots.desktop;
-              const modeLabel = isMob ? 'Vista móvil (390×844)' : 'Vista escritorio (1440×900)';
+              const shL = getT().showcase;
+              const modeLabel = isMob ? shL.viewMobile : shL.viewDesktop;
               openModal({
                 title: data.title + ' — ' + modeLabel,
                 icon: 'eye',
@@ -967,7 +1006,7 @@ const jsonLd = {
                   const closeBtn = document.createElement('button');
                   closeBtn.type = 'button';
                   closeBtn.className = 'btn btn-sm';
-                  closeBtn.textContent = 'Cerrar';
+                  closeBtn.textContent = getT().showcase.close;
                   closeBtn.addEventListener('click', closeModal);
 
                   const extLink = document.createElement('a');
@@ -975,7 +1014,7 @@ const jsonLd = {
                   extLink.href = data.liveUrl || ('https://' + data.url);
                   extLink.target = '_blank';
                   extLink.rel = 'noopener noreferrer';
-                  extLink.textContent = data.liveLabel || 'Abrir sitio';
+                  extLink.textContent = data.liveLabel || getT().showcase.openSite;
 
                   foot.appendChild(closeBtn);
                   foot.appendChild(extLink);
@@ -1183,15 +1222,18 @@ const jsonLd = {
         const time = dropdowns['dd-time'] ? dropdowns['dd-time'].getValue() : 'Planificado (1–2 meses)';
         const stage = dropdowns['dd-stage'] ? dropdowns['dd-stage'].getValue() : 'Operación activa / Sistematización';
         const notes = (cNotes.value || '').trim() || 'Quisiera conversar sobre requerimientos y alcance.';
+        const ct = getT().contact;
+        const cleanName = (cName.value || '').trim() || ct.defaultName;
+        const cleanNotes = (cNotes.value || '').trim() || ct.defaultNotes;
         const msg =
-          'Hola equipo de GDZ Software Creation,\n' +
-          'Nombre / Empresa: ' + name + '\n' +
-          'Tipo de sistema: ' + type + '\n' +
-          'Etapa: ' + stage + '\n' +
-          'Plazo estimado: ' + time + '\n' +
-          'Detalle: ' + notes;
+          ct.msgGreeting + '\n' +
+          ct.msgName + ': ' + cleanName + '\n' +
+          ct.msgType + ': ' + type + '\n' +
+          ct.msgStage + ': ' + stage + '\n' +
+          ct.msgTime + ': ' + time + '\n' +
+          ct.msgDetail + ': ' + cleanNotes;
         currentBriefText = msg;
-        if (sumName) sumName.textContent = name;
+        if (sumName) sumName.textContent = cleanName;
         if (sumType) sumType.textContent = type;
         if (sumStage) sumStage.textContent = stage;
         if (sumTime) sumTime.textContent = time;
@@ -1200,7 +1242,7 @@ const jsonLd = {
           btnWaBrief.href = waBase + '?text=' + encodeURIComponent(msg);
         }
         if (btnMailBrief) {
-          const subj = 'Solicitud de proyecto GDZ — ' + name;
+          const subj = ct.mailSubj + cleanName;
           btnMailBrief.href = 'mailto:' + GDZ_CONTACT.email + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(msg);
         }
       }
@@ -1391,7 +1433,7 @@ const jsonLd = {
             const closeBtn = document.createElement('button');
             closeBtn.type = 'button';
             closeBtn.className = 'btn btn-sm';
-            closeBtn.textContent = 'Cerrar';
+            closeBtn.textContent = getT().showcase.close;
             closeBtn.addEventListener('click', closeModal);
 
             const quoteBtn = document.createElement('button');
@@ -1653,6 +1695,99 @@ const jsonLd = {
           sparkIo.observe(sistemasEl);
         }
       }
+
+      const langDd = document.getElementById('lang-dd');
+      const btnLang = document.getElementById('btn-lang');
+      const langCur = document.getElementById('lang-cur');
+      const langOpts = Array.from(document.querySelectorAll('.lang-opt'));
+
+      function syncDropdownLabels(rootId, list) {
+        const root = document.getElementById(rootId);
+        if (!root || !list) return;
+        const opts = Array.from(root.querySelectorAll('.gdz-dd-option'));
+        let activeIdx = opts.findIndex((o) => o.getAttribute('aria-selected') === 'true');
+        if (activeIdx < 0) activeIdx = 0;
+        opts.forEach(function (opt, i) {
+          if (list[i]) {
+            opt.setAttribute('data-val', list[i]);
+            const span = opt.querySelector('span:first-child');
+            if (span) span.textContent = list[i];
+          }
+        });
+        if (dropdowns[rootId] && list[activeIdx]) {
+          dropdowns[rootId].setValue(list[activeIdx]);
+        }
+      }
+
+      function applyLanguage(lang) {
+        if (SUPPORTED_LANGS.indexOf(lang) === -1) lang = 'es';
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        try { localStorage.setItem('gdz_lang', lang); } catch (e) {}
+
+        const t = getT();
+        document.title = t.metaTitle;
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute('content', t.metaDesc);
+
+        if (langCur) langCur.textContent = lang.toUpperCase();
+        langOpts.forEach(function (opt) {
+          opt.setAttribute('aria-selected', opt.getAttribute('data-lang') === lang ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const path = el.getAttribute('data-i18n').split('.');
+          let val = t;
+          for (let i = 0; i < path.length; i++) val = val && val[path[i]];
+          if (typeof val === 'string') el.textContent = val;
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+          const path = el.getAttribute('data-i18n-placeholder').split('.');
+          let val = t;
+          for (let i = 0; i < path.length; i++) val = val && val[path[i]];
+          if (typeof val === 'string') el.setAttribute('placeholder', val);
+        });
+
+        const isLight = document.documentElement.classList.contains('light');
+        if (labelTheme) labelTheme.textContent = isLight ? t.nav.dark : t.nav.light;
+
+        syncDropdownLabels('c-type', t.contact.types);
+        syncDropdownLabels('dd-time', t.contact.times);
+        syncDropdownLabels('dd-stage', t.contact.stages);
+
+        renderProject(currentProjKey);
+        updateBrief();
+      }
+
+      if (langDd && btnLang) {
+        btnLang.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const open = langDd.classList.toggle('open');
+          btnLang.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (icDdLang) icDdLang.morphTo(open ? 'chevronUp' : 'chevronDown');
+        });
+        langOpts.forEach(function (opt) {
+          opt.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const nextLang = opt.getAttribute('data-lang');
+            langDd.classList.remove('open');
+            btnLang.setAttribute('aria-expanded', 'false');
+            if (icDdLang) icDdLang.morphTo('chevronDown');
+            applyLanguage(nextLang);
+          });
+        });
+        document.addEventListener('click', function () {
+          if (langDd.classList.contains('open')) {
+            langDd.classList.remove('open');
+            btnLang.setAttribute('aria-expanded', 'false');
+            if (icDdLang) icDdLang.morphTo('chevronDown');
+          }
+        });
+      }
+
+      applyLanguage(currentLang);
+
     })();
   </script>
 </body>
