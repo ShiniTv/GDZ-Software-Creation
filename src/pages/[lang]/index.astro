@@ -1,0 +1,13 @@
+---
+import LandingPage from '../../components/LandingPage.astro';
+import type { Lang } from '../../i18n/translations';
+
+export function getStaticPaths() {
+  const langs: Lang[] = ['en', 'pt', 'de', 'it'];
+  return langs.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Lang };
+---
+
+<LandingPage lang={lang} />
