@@ -18,6 +18,7 @@ export interface SolutionCase {
   features: { title: string; desc: string }[];
   stack: string[];
   waPrompt: string;
+  gallery?: { img: string; title: string; caption: string; alt: string }[];
 }
 
 export const SOLUTIONS: SolutionCase[] = [
@@ -45,7 +46,45 @@ export const SOLUTIONS: SolutionCase[] = [
       { title: 'Arquitectura veloz', desc: 'Construido con Astro, React, TypeScript y Supabase para responder rápido incluso con conexión móvil.' }
     ],
     stack: ['Astro', 'React', 'TypeScript', 'Supabase'],
-    waPrompt: 'Hola GDZ, me interesa un sistema para restaurante con menú QR por mesa y tickets térmicos (similar a Cari Salty Food).'
+    waPrompt: 'Hola GDZ, me interesa un sistema para restaurante con menú QR por mesa y tickets térmicos (similar a Cari Salty Food).',
+    gallery: [
+      {
+        img: '/assets/projects/cari-menu-editor.webp',
+        title: 'Editor de menú con vista previa',
+        caption: 'Crea ítems, cambia precios en línea, marca destacados o nuevos, activa/agota disponibilidad y previsualiza en móvil o escritorio.',
+        alt: 'Editor de menú de Cari Salty Food con lista de CariBurgers y vista previa en vivo'
+      },
+      {
+        img: '/assets/projects/cari-operacion.webp',
+        title: 'Operación en vivo',
+        caption: 'Acceso centralizado a Pedidos (cola en vivo, estados y cobros), Reparto, Salón (mesas y zonas) y Ventas (cierres y métodos de pago).',
+        alt: 'Módulo Operación de Cari Salty Food con Pedidos, Reparto, Salón y Ventas'
+      },
+      {
+        img: '/assets/projects/cari-catalogo.webp',
+        title: 'Catálogo y promociones',
+        caption: 'Administración directa de Menú (ítems, precios y disponibilidad) y Promos (combos y descuentos del sitio).',
+        alt: 'Módulo Catálogo de Cari Salty Food con accesos a Menú y Promos'
+      },
+      {
+        img: '/assets/projects/cari-sitio.webp',
+        title: 'Sitio y marca white-label',
+        caption: 'Configura nombre, logo, color y contacto, librería de Imágenes, Reseñas publicables y textos de las páginas públicas.',
+        alt: 'Módulo Sitio de Cari Salty Food con Marca white-label, Imágenes, Reseñas y Contenido'
+      },
+      {
+        img: '/assets/projects/cari-administracion.webp',
+        title: 'Administración y métodos de pago',
+        caption: 'Contabilidad (gastos, proveedores, facturas), Métodos de pago (Bancos, Pago Móvil, Binance, Zelle y tasa USDT) y Equipo con roles.',
+        alt: 'Módulo Administración de Cari Salty Food con Contabilidad, Métodos de pago y Equipo'
+      },
+      {
+        img: '/assets/projects/cari-pantallas.webp',
+        title: 'Pantallas dedicadas',
+        caption: 'Vistas operativas separadas para Caja / Recepción, Salón / Mesas, Pantalla de cocina y Sitio público del cliente.',
+        alt: 'Módulo Pantallas de Cari Salty Food con Caja, Salón, Pantalla de cocina y Sitio público'
+      }
+    ]
   },
   {
     slug: 'gimnasios',

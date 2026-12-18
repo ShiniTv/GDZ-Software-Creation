@@ -178,6 +178,34 @@ const jsonLd = {
       </div>
     </section>
 
+    {solution.gallery && solution.gallery.length > 0 && (
+      <section id="galeria">
+        <div class="container">
+          <div class="sol-gallery-head">
+            <span class="section-label mono">Por dentro del sistema</span>
+            <h2>Módulos reales de {solution.caseName}</h2>
+            <p>Toca cualquier captura para ampliarla y revisar el detalle de la interfaz.</p>
+          </div>
+          <div class="sol-gallery-grid">
+            {solution.gallery.map((g, idx) => (
+              <figure class="sol-gallery-card">
+                <button class="sol-gallery-btn" type="button" data-lb-src={g.img} data-lb-alt={g.alt} data-lb-title={g.title} data-lb-caption={g.caption} aria-label={`Ampliar captura: ${g.title}`}>
+                  <img src={g.img} alt={g.alt} loading="lazy" decoding="async" />
+                </button>
+                <figcaption>
+                  <div class="sol-gallery-meta">
+                    <span class="mono sol-idx">0{idx + 1}</span>
+                    <h3>{g.title}</h3>
+                  </div>
+                  <p>{g.caption}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
     <section style="border-bottom:none;">
       <div class="container">
         <div class="sol-cta-bar">
@@ -216,6 +244,18 @@ const jsonLd = {
     </div>
   </footer>
 
+  <div id="sol-lightbox" class="sol-lightbox" hidden role="dialog" aria-modal="true" aria-label="Vista ampliada">
+    <div class="sol-lb-backdrop" data-lb-close></div>
+    <div class="sol-lb-panel">
+      <button class="btn btn-sm sol-lb-close" type="button" data-lb-close aria-label="Cerrar">Cerrar ×</button>
+      <img id="sol-lb-img" src="" alt="" />
+      <div class="sol-lb-info">
+        <strong id="sol-lb-title"></strong>
+        <p id="sol-lb-caption"></p>
+      </div>
+    </div>
+  </div>
+
   <script is:inline define:vars={{ slug: solution.slug }}>
     document.addEventListener('click', function (e) {
       const el = e.target && e.target.closest ? e.target.closest('a[data-track]') : null;
@@ -226,6 +266,33 @@ const jsonLd = {
         if (typeof window.gtag === 'function') window.gtag('event', name, { solution: slug });
       } catch (err) {}
     });
+    const lb = document.getElementById('sol-lightbox');
+    const lbImg = document.getElementById('sol-lb-img');
+    const lbTitle = document.getElementById('sol-lb-title');
+    const lbCaption = document.getElementById('sol-lb-caption');
+    function closeLb() {
+      if (!lb) return;
+      lb.hidden = true;
+      document.body.style.overflow = '';
+    }
+    if (lb) {
+      document.querySelectorAll('.sol-gallery-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          lbImg.src = btn.getAttribute('data-lb-src') || '';
+          lbImg.alt = btn.getAttribute('data-lb-alt') || '';
+          lbTitle.textContent = btn.getAttribute('data-lb-title') || '';
+          lbCaption.textContent = btn.getAttribute('data-lb-caption') || '';
+          lb.hidden = false;
+          document.body.style.overflow = 'hidden';
+        });
+      });
+      lb.querySelectorAll('[data-lb-close]').forEach(function (el) {
+        el.addEventListener('click', closeLb);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !lb.hidden) closeLb();
+      });
+    }
   </script>
 </body>
 </html>
