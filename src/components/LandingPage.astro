@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
 import { PROJECTS, GDZ_CONTACT } from '../data/projects';
 import { UI_TRANSLATIONS, LANG_META, type Lang } from '../i18n/translations';
 import { FAQ_CONTENT, LANG_PATHS, OG_LOCALES, SITE_LANGS } from '../i18n/faq';
@@ -113,6 +114,7 @@ const jsonLd = {
   <script is:inline>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
+  <Analytics />
 </head>
 <body>
   <!-- NAVBAR -->
