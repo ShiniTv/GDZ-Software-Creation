@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { PROJECTS, GDZ_CONTACT } from '../data/projects';
 import { UI_TRANSLATIONS, LANG_META, type Lang } from '../i18n/translations';
 import { FAQ_CONTENT, LANG_PATHS, OG_LOCALES, SITE_LANGS } from '../i18n/faq';
+import { SOLUTIONS } from '../data/solutions';
 
 interface Props {
   lang?: Lang;
@@ -109,6 +110,9 @@ const jsonLd = {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script is:inline>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
 </head>
 <body>
   <!-- NAVBAR -->
@@ -268,6 +272,17 @@ const jsonLd = {
             <div class="ui-stage-wrap">
               <div id="ui-preview" class="ui-preview"></div>
             </div>
+          </div>
+        </div>
+              <div class="sol-strip">
+          <span class="section-label mono">{lang === 'en' ? 'Solutions by industry' : lang === 'pt' ? 'Soluções por setor' : lang === 'de' ? 'Lösungen nach Branche' : lang === 'it' ? 'Soluzioni per settore' : 'Soluciones por sector'}</span>
+          <div class="sol-strip-grid">
+            {SOLUTIONS.map((s) => (
+              <a class="sol-other-card" href={`/soluciones/${s.slug}/`} data-track="solution_card_click">
+                <span class="mono">{s.tag}</span>
+                <strong>{s.shortTitle}</strong>
+              </a>
+            ))}
           </div>
         </div>
       </div>

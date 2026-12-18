@@ -1,0 +1,228 @@
+---
+import '../../styles/global.css';
+import { SOLUTIONS, type SolutionCase } from '../../data/solutions';
+import { GDZ_CONTACT } from '../../data/projects';
+
+export function getStaticPaths() {
+  return SOLUTIONS.map((solution) => ({
+    params: { slug: solution.slug },
+    props: { solution }
+  }));
+}
+
+const { solution } = Astro.props as { solution: SolutionCase };
+const siteOrigin = (Astro.site?.toString() || 'https://gdz-software-creation.vercel.app').replace(/\/$/, '');
+const canonicalUrl = `${siteOrigin}/soluciones/${solution.slug}/`;
+const ogImageUrl = `${siteOrigin}${solution.desktopImg}`;
+const waHref = `https://wa.me/${GDZ_CONTACT.whatsappPhone}?text=${encodeURIComponent(solution.waPrompt)}`;
+const mailHref = `mailto:${GDZ_CONTACT.email}?subject=${encodeURIComponent(`Consulta: ${solution.shortTitle}`)}&body=${encodeURIComponent(solution.waPrompt)}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      '@id': `${canonicalUrl}#service`,
+      name: solution.shortTitle,
+      description: solution.metaDesc,
+      url: canonicalUrl,
+      provider: {
+        '@type': 'ProfessionalService',
+        name: 'GDZ Software Creation',
+        url: `${siteOrigin}/`,
+        telephone: `+${GDZ_CONTACT.whatsappPhone}`,
+        email: GDZ_CONTACT.email
+      },
+      areaServed: ['Venezuela', 'Latinoamérica', 'Remoto']
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${siteOrigin}/` },
+        { '@type': 'ListItem', position: 2, name: solution.shortTitle, item: canonicalUrl }
+      ]
+    }
+  ]
+};
+---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{solution.metaTitle}</title>
+  <meta name="description" content={solution.metaDesc} />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="google-site-verification" content="iXCfkH7kkRIrw_qO9RRdqgMkYBZIFs-uQhaeDOkx9bk" />
+  <link rel="canonical" href={canonicalUrl} />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_VE" />
+  <meta property="og:site_name" content="GDZ Software Creation" />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:title" content={solution.metaTitle} />
+  <meta property="og:description" content={solution.metaDesc} />
+  <meta property="og:image" content={ogImageUrl} />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={solution.metaTitle} />
+  <meta name="twitter:description" content={solution.metaDesc} />
+  <meta name="twitter:image" content={ogImageUrl} />
+
+  <meta name="theme-color" content="#0A0A0B" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script is:inline>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="nav-wrap">
+    <div class="container">
+      <nav class="navbar">
+        <a href="/" class="nav-brand">
+          <svg width="21" height="21" viewBox="40 40 148 148" fill="none" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter">
+              <path d="M 180 48 L 48 48 L 48 184" />
+              <path d="M 180 72 L 72 72 L 72 184 L 180 184 L 180 116 L 116 116" />
+              <path d="M 180 96 L 96 96 L 96 160 L 156 160 L 156 140 L 120 140" />
+            </g>
+          </svg>
+          <span>GDZ</span>
+        </a>
+        <div class="nav-links" style="display:flex;">
+          <a href="/">Inicio</a>
+          <a href="/#sistemas">Sistemas</a>
+          <a href="/#faq">FAQ</a>
+          <a href="/#contacto">Contacto</a>
+        </div>
+        <div class="nav-actions">
+          <a class="btn btn-sm primary" href={waHref} target="_blank" rel="noopener noreferrer" data-track="whatsapp_solution_nav">Cotizar</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <section class="sol-hero">
+      <div class="container">
+        <a href="/" class="sol-back mono">← Volver a GDZ Software Creation</a>
+        <span class="section-label mono" style="display:block; margin-top:20px;">{solution.tag}</span>
+        <h1>{solution.h1}</h1>
+        <p class="sol-lead">{solution.lead}</p>
+        <div class="sol-actions">
+          <a class="btn primary" href={waHref} target="_blank" rel="noopener noreferrer" data-track="whatsapp_solution_hero">
+            Cotizar por WhatsApp
+          </a>
+          <a class="btn" href={solution.caseUrl} target="_blank" rel="noopener noreferrer" data-track="solution_case_live">
+            {solution.caseUrlLabel} · {solution.caseName}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="sol-media-grid">
+          <figure class="sol-shot">
+            <img src={solution.desktopImg} alt={solution.desktopAlt} loading="eager" decoding="async" />
+            <figcaption class="mono">ESCRITORIO · {solution.caseName.toUpperCase()}</figcaption>
+          </figure>
+          <figure class="sol-shot sol-shot-mobile">
+            <img src={solution.mobileImg} alt={solution.mobileAlt} loading="lazy" decoding="async" />
+            <figcaption class="mono">MÓVIL · {solution.caseName.toUpperCase()}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="sol-two-col">
+          <div class="sol-box">
+            <span class="section-label mono">El problema</span>
+            <p>{solution.problem}</p>
+          </div>
+          <div class="sol-box">
+            <span class="section-label mono">La solución construida</span>
+            <p>{solution.solution}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <span class="section-label mono" style="display:block; margin-bottom:20px;">Capacidades clave</span>
+        <div class="sol-feat-grid">
+          {solution.features.map((f, i) => (
+            <div class="sol-feat">
+              <span class="mono sol-idx">0{i + 1}</span>
+              <h2>{f.title}</h2>
+              <p>{f.desc}</p>
+            </div>
+          ))}
+        </div>
+        <div class="sol-stack mono">
+          {solution.stack.map((s) => (
+            <span>{s}</span>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section style="border-bottom:none;">
+      <div class="container">
+        <div class="sol-cta-bar">
+          <div>
+            <h2>¿Necesitas un sistema similar para tu negocio?</h2>
+            <p>Te respondemos directamente con alcance, tiempos estimados y pasos para arrancar.</p>
+          </div>
+          <div class="sol-actions">
+            <a class="btn primary" href={waHref} target="_blank" rel="noopener noreferrer" data-track="whatsapp_solution_cta">Escribir por WhatsApp</a>
+            <a class="btn" href={mailHref} data-track="email_solution_cta">Enviar correo</a>
+          </div>
+        </div>
+
+        <div class="sol-others">
+          <span class="section-label mono" style="display:block; margin-bottom:14px;">Otras soluciones</span>
+          <div class="sol-others-grid">
+            {SOLUTIONS.filter((s) => s.slug !== solution.slug).map((s) => (
+              <a class="sol-other-card" href={`/soluciones/${s.slug}/`}>
+                <span class="mono">{s.tag}</span>
+                <strong>{s.shortTitle}</strong>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:center;">
+      <span class="mono">© {new Date().getFullYear()} GDZ Software Creation · Guerrero, Delgado y Zapata</span>
+      <div style="display:flex; gap:16px; flex-wrap:wrap;">
+        <a class="link-btn mono" href={waHref} target="_blank" rel="noopener noreferrer">+58 424-331-2500</a>
+        <a class="link-btn mono" href={mailHref}>{GDZ_CONTACT.email}</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline define:vars={{ slug: solution.slug }}>
+    document.addEventListener('click', function (e) {
+      const el = e.target && e.target.closest ? e.target.closest('a[data-track]') : null;
+      if (!el) return;
+      const name = el.getAttribute('data-track');
+      try {
+        if (typeof window.va === 'function') window.va('event', { name: name, data: { solution: slug } });
+        if (typeof window.gtag === 'function') window.gtag('event', name, { solution: slug });
+      } catch (err) {}
+    });
+  </script>
+</body>
+</html>

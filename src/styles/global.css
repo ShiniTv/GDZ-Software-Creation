@@ -1780,3 +1780,196 @@
       .faq-q { padding: 16px 8px; }
       .faq-a { padding: 0 8px 18px; }
     }
+
+    /* =====================================================================
+       SOLUCIONES POR SECTOR (Landing Pages & Index Strip)
+       ===================================================================== */
+    .sol-strip {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .sol-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .sol-other-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--fg);
+      text-decoration: none;
+      min-width: 0;
+      transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+    }
+    .sol-other-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-elevated);
+    }
+    .sol-other-card span {
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+    .sol-other-card strong {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .sol-hero { padding: 48px 0 40px; }
+    .sol-back {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+    .sol-back:hover { color: var(--fg); }
+    .sol-hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 4.2vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin: 12px 0 16px;
+      max-width: 22ch;
+    }
+    .sol-lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      max-width: 58ch;
+      margin: 0 0 24px;
+    }
+    .sol-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .sol-media-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(0, 0.7fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .sol-shot {
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .sol-shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+    .sol-shot figcaption {
+      padding: 10px 14px;
+      font-size: 0.7rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      letter-spacing: 0.06em;
+    }
+    .sol-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .sol-box {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 24px;
+      background: var(--surface);
+    }
+    .sol-box p {
+      margin: 12px 0 0;
+      color: var(--fg);
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+    .sol-feat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .sol-feat {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 22px;
+      background: var(--bg);
+    }
+    .sol-idx {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .sol-feat h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin: 8px 0 6px;
+    }
+    .sol-feat p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+    .sol-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .sol-stack span {
+      font-size: 0.74rem;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--muted);
+      background: var(--surface);
+    }
+    .sol-cta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      padding: 28px;
+      background: var(--surface);
+    }
+    .sol-cta-bar h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      margin: 0 0 6px;
+    }
+    .sol-cta-bar p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .sol-others { margin-top: 36px; }
+    .sol-others-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 900px) {
+      .sol-strip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sol-media-grid { grid-template-columns: minmax(0, 1fr); }
+      .sol-two-col, .sol-feat-grid, .sol-others-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .sol-strip-grid { grid-template-columns: minmax(0, 1fr); }
+      .sol-cta-bar { padding: 20px; }
+    }
